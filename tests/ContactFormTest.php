@@ -8,7 +8,6 @@ use app\usecases\site\ContactForm;
 use yii\helpers\FileHelper;
 use yii2\framework\starter\bootstrap\tests\support\WebTestCase;
 
-use function dirname;
 use function file_get_contents;
 use function reset;
 
@@ -127,7 +126,7 @@ final class ContactFormTest extends WebTestCase
             'Redirect must reload the page.',
         );
 
-        $mails = FileHelper::findFiles(dirname(__DIR__) . '/runtime/tests/mail', ['only' => ['*.eml']]);
+        $mails = FileHelper::findFiles(self::runtimePath() . '/mail', ['only' => ['*.eml']]);
 
         self::assertCount(
             1,

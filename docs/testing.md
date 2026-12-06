@@ -21,6 +21,8 @@ composer mutation-static  # Infection with PHPStan
   response. Every test class starts with an empty `runtime/tests` directory and a SQLite database migrated with the
   starter's migrations.
 - CSRF is not checked, the cookie validation key is fixed and mail goes to `runtime/tests/mail`.
+- Infection runs several test processes at once and gives each one a `TEST_TOKEN`; the suite then uses
+  `runtime/tests-<token>`, so the processes never share a database.
 - The bundles that publish npm packages (Bootstrap 6 and the fonts) are switched off: this repository installs no npm
   package. A project gets them through Foxy; see the [installation guide](installation.md).
 

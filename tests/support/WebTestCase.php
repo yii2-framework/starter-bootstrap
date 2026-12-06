@@ -17,6 +17,7 @@ use function array_map;
 use function basename;
 use function dirname;
 use function gc_collect_cycles;
+use function getenv;
 use function glob;
 use function is_array;
 use function is_string;
@@ -51,6 +52,19 @@ abstract class WebTestCase extends TestCase
      */
     private array $server = [];
     private string|null $sessionId = null;
+
+    /**
+     * Returns the runtime directory of the suite: database, sessions, published assets and saved mail.
+     *
+     * Infection runs several test processes at once and gives each one a `TEST_TOKEN`; the token keeps their
+     * directories apart, so one process never deletes the database another one is using.
+     */
+    public static function runtimePath(): string
+    {
+        $token = getenv('TEST_TOKEN');
+
+        return dirname(__DIR__, 2) . '/runtime/tests' . (is_string($token) && $token !== '' ? "-{$token}" : '');
+    }
 
     public static function setUpBeforeClass(): void
     {
@@ -171,6 +185,8 @@ abstract class WebTestCase extends TestCase
         self::closeDatabase();
 
         Yii::$container = new Container();
+        // the glue class keeps an alias that is already set, so the one of this application must not reach the next test.
+        Yii::setAlias('@npm', null);
 
         parent::tearDown();
     }
@@ -242,11 +258,6 @@ abstract class WebTestCase extends TestCase
         }
 
         return $classes;
-    }
-
-    private static function runtimePath(): string
-    {
-        return dirname(__DIR__, 2) . '/runtime/tests';
     }
 
     private static function sessionName(): string

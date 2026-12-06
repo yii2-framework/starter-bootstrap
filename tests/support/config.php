@@ -6,7 +6,8 @@ declare(strict_types=1);
  * Web application for the PHPUnit suite: the classes, migrations, parameters and RBAC files of
  * `yii2-framework/starter` in `vendor/`, with the views and the glue class of this layer.
  *
- * The runtime directory and the SQLite database live under `runtime/tests`; the cookie validation key is fixed, CSRF
+ * The runtime directory and the SQLite database live under the directory
+ * {@see WebTestCase::runtimePath()} returns; the cookie validation key is fixed, CSRF
  * is not checked and the response is kept in memory. The bundles that need npm packages are switched off, because this
  * repository installs none.
  */
@@ -21,7 +22,7 @@ use yii\symfonymailer\{Mailer, Message};
 use yii\web\{JqueryAsset, JsonParser};
 use yii2\extensions\bootstrap6\asset\{BootstrapAsset, BootstrapPluginAsset};
 use yii2\framework\starter\bootstrap\Bootstrap;
-use yii2\framework\starter\bootstrap\tests\support\TestResponse;
+use yii2\framework\starter\bootstrap\tests\support\{TestResponse, WebTestCase};
 
 $root = dirname(__DIR__, 2);
 
@@ -33,7 +34,7 @@ $params = require "{$starter}/config/params.php";
 return [
     'id' => 'layer-tests',
     'basePath' => $root,
-    'runtimePath' => "{$root}/runtime/tests",
+    'runtimePath' => WebTestCase::runtimePath(),
     'actionNamespace' => 'app\\usecases',
     'aliases' => [
         // the home page shows an excerpt of `config/web.php`, a file of the project that this repository does not have.

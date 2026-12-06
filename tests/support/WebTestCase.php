@@ -16,6 +16,7 @@ use yii\web\Application;
 use function array_map;
 use function basename;
 use function dirname;
+use function gc_collect_cycles;
 use function glob;
 use function is_array;
 use function is_string;
@@ -42,6 +43,10 @@ use function sort;
 abstract class WebTestCase extends TestCase
 {
     /**
+     * Application built last, kept to close its database connection before the next one replaces it.
+     */
+    private static Application|null $application = null;
+    /**
      * @var array<mixed>
      */
     private array $server = [];
@@ -52,6 +57,9 @@ abstract class WebTestCase extends TestCase
         parent::setUpBeforeClass();
 
         $runtime = self::runtimePath();
+
+        // the database of the previous test class lives in this directory; Windows cannot delete it while open.
+        self::closeDatabase();
 
         FileHelper::removeDirectory($runtime);
         FileHelper::createDirectory("{$runtime}/assets");
@@ -67,7 +75,14 @@ abstract class WebTestCase extends TestCase
             }
         }
 
-        Yii::$app->getDb()->close();
+        self::closeDatabase();
+    }
+
+    public static function tearDownAfterClass(): void
+    {
+        self::closeDatabase();
+
+        parent::tearDownAfterClass();
     }
 
     /**
@@ -105,6 +120,9 @@ abstract class WebTestCase extends TestCase
             'SERVER_PORT' => '80',
         ];
 
+        // each request gets a new application; release the connection of the previous one first.
+        self::closeDatabase();
+
         $app = self::createApplication();
 
         try {
@@ -139,9 +157,28 @@ abstract class WebTestCase extends TestCase
         $_POST = [];
         $_SERVER = $this->server;
 
+        self::closeDatabase();
+
         Yii::$container = new Container();
 
         parent::tearDown();
+    }
+
+    /**
+     * Closes the database connection of the current application and collects what still refers to it.
+     *
+     * An application is a cycle of objects, so PHP frees its PDO instance only when the cycle is collected. Until
+     * then the SQLite file and its write-ahead log stay open, and Windows refuses to delete an open file.
+     */
+    private static function closeDatabase(): void
+    {
+        if (self::$application !== null && self::$application->has('db', true)) {
+            self::$application->getDb()->close();
+        }
+
+        self::$application = null;
+
+        gc_collect_cycles();
     }
 
     private function closeSession(): void
@@ -162,7 +199,7 @@ abstract class WebTestCase extends TestCase
             throw new RuntimeException('tests/support/config.php must return an array.');
         }
 
-        return new Application($config);
+        return self::$application = new Application($config);
     }
 
     /**

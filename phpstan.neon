@@ -11,6 +11,7 @@ parameters:
 
     paths:
         - lib
+        - src
         - tests
 
     tmpDir: %currentWorkingDirectory%/runtime

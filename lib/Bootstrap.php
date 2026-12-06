@@ -24,13 +24,34 @@ use function is_array;
 final class Bootstrap implements BootstrapInterface
 {
     /**
-     * Registers the `@npm` alias, the jQuery client scripts, the client script of the Bootstrap 6 form and, in a web
-     * application, the minified Bootstrap bundles.
+     * Application parameters the views of this layer read, with the value each one has until the project sets it in
+     * `config/params.php`.
+     */
+    public const array PARAMS = [
+        'app.brand' => 'My Company',
+        'app.description' => 'My Company application, built on Yii 22.0 and Bootstrap 6.',
+        'app.homeLabel' => 'My Company home page',
+        'app.license' => 'BSD-3-Clause',
+        'app.owner' => 'My Company',
+        'links.changelog' => 'https://github.com/yiisoft/yii2/blob/22.0/framework/CHANGELOG.md',
+        'links.docs' => 'https://yii2-framework.github.io/docs',
+        'links.framework' => 'https://www.yiiframework.com/',
+        'links.upgrade' => 'https://github.com/yiisoft/yii2/blob/22.0/framework/UPGRADE-22.md',
+        'server.host' => 'localhost',
+        'server.port' => 8080,
+    ];
+
+    /**
+     * Registers the default parameters, the `@npm` alias, the jQuery client scripts, the client script of the
+     * Bootstrap 6 form and, in a web application, the minified Bootstrap bundles.
      *
      * @param Application $app Application being bootstrapped.
      */
     public function bootstrap($app): void
     {
+        // A layer cannot ship `config/params.php`, which belongs to the project, so the defaults are set here.
+        $app->params = [...self::PARAMS, ...$app->params];
+
         // Foxy installs the npm packages of the asset bundles next to `vendor/`.
         if (Yii::getAlias('@npm', false) === false) {
             Yii::setAlias('@npm', $app->getBasePath() . '/node_modules');

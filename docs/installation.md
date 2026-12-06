@@ -36,18 +36,36 @@ vendor/bin/scaffold add yii2-framework/starter-bootstrap --yes    # applies it
 
 `add` lists the package in `extra.scaffold.allowed-packages` and writes its files:
 
-| Destination                          | Mode      | Note                                                  |
-| ------------------------------------ | --------- | ----------------------------------------------------- |
-| `public/css/*.css`, `public/js/*.js` | `replace` | Updated until you edit them.                          |
-| `public/favicon.ico`                 | `replace` | Updated until you replace it.                         |
-| `.gitignore`                         | `append`  | Adds `foxy.lock` and `node_modules`; your lines stay. |
+| Destination                                                     | Mode      | Note                                                                                                        |
+| --------------------------------------------------------------- | --------- | ----------------------------------------------------------------------------------------------------------- |
+| `resources/views/**`                                            | `replace` | The 15 views of the starter, drawn with Bootstrap 6, plus two layout partials. Updated until you edit them. |
+| `src/assets/*`, `src/widgets/*`, `src/helpers/Params.php`       | `replace` | Asset bundles, widgets and the parameter reader the views use, in the `app\` namespace.                     |
+| `src/usecases/HealthAction.php`, `src/usecases/QuoteAction.php` | `replace` | The two routes the home page demonstrates: `/health` and `/quote`.                                          |
+| `public/css/*.css`, `public/js/*.js`                            | `replace` | Updated until you edit them.                                                                                |
+| `public/favicon.ico`                                            | `replace` | Updated until you replace it.                                                                               |
+| `.gitignore`                                                    | `append`  | Adds `foxy.lock` and `node_modules`; your lines stay.                                                       |
 
 Run `composer update --lock` afterwards, as the command says, so `composer.lock` matches the changed `composer.json`.
+
+## Parameters
+
+The views read their texts and links from the application parameters. The layer sets a default for each one, and a value
+in `config/params.php` of the project replaces it:
+
+| Parameter                                                           | Default                                                      | Used for                                        |
+| ------------------------------------------------------------------- | ------------------------------------------------------------ | ----------------------------------------------- |
+| `app.brand`                                                         | `My Company`                                                 | Name beside the logo.                           |
+| `app.description`                                                   | `My Company application, built on Yii 22.0 and Bootstrap 6.` | Default meta description and the about page.    |
+| `app.homeLabel`                                                     | `My Company home page`                                       | Accessible name of the logo link.               |
+| `app.license`, `app.owner`                                          | `BSD-3-Clause`, `My Company`                                 | Footer.                                         |
+| `links.changelog`, `links.docs`, `links.framework`, `links.upgrade` | Yii 22.0 addresses                                           | Links of the home page and the footer.          |
+| `server.host`, `server.port`                                        | `localhost`, `8080`                                          | Address shown in the commands of the home page. |
 
 ## What needs no configuration
 
 The package registers a bootstrap class that Yii loads from `vendor/yiisoft/extensions.php`. On every request it:
 
+- sets the default parameters above, without replacing one the application defines;
 - sets the `@npm` alias to `<project>/node_modules`, unless the application defines it;
 - registers the jQuery client scripts of the core validators and widgets;
 - gives the Bootstrap 6 `ActiveForm` its client script, unless the application defines that class in the container;

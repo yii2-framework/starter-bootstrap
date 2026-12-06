@@ -3,6 +3,8 @@
         "public/css",
         "public/js",
         "public/favicon.ico",
+        "resources/views",
+        "src",
         { "from": "stubs/gitignore", "to": ".gitignore" }
     ],
     "extends": ["yii2-framework/starter"],

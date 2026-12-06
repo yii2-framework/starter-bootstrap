@@ -36,11 +36,13 @@ final class BootstrapTest extends TestCase
                 self::path($app->getBasePath() . '/node_modules'),
                 true,
                 false,
+                Bootstrap::PARAMS,
             ],
             [
                 self::npmAlias(),
                 Yii::$container->has(ActiveForm::class),
                 $app->has('assetManager', true),
+                $app->params,
             ],
             'A console application should get the alias and the definitions, and no asset manager.',
         );
@@ -50,6 +52,7 @@ final class BootstrapTest extends TestCase
     {
         $app = $this->webApplication(
             [
+                'params' => ['app.brand' => 'Acme', 'adminEmail' => 'admin@example.com'],
                 'aliases' => ['@npm' => '/custom/node_modules'],
                 'components' => [
                     'assetManager' => [
@@ -67,16 +70,18 @@ final class BootstrapTest extends TestCase
 
         self::assertSame(
             [
+                [...Bootstrap::PARAMS, 'app.brand' => 'Acme', 'adminEmail' => 'admin@example.com'],
                 '/custom/node_modules',
                 ['options' => ['class' => 'mine'], 'class' => ActiveForm::class],
                 [BootstrapAsset::class => ['minified' => false], BootstrapPluginAsset::class => false],
             ],
             [
+                $app->params,
                 self::npmAlias(),
                 Yii::$container->getDefinitions()[ActiveForm::class] ?? null,
                 $app->getAssetManager()->bundles,
             ],
-            'The alias, the form definition and the bundles the application configures should stay as they are.',
+            'The parameters, the alias, the form definition and the bundles of the application should stay as they are.',
         );
     }
 

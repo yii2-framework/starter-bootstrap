@@ -11,7 +11,7 @@
     minCoveredMsi: 100,
     minMsi: 100,
     source: {
-        directories: ["src"],
+        directories: ["lib"],
     },
     staticAnalysisToolOptions: "--memory-limit=-1",
     testFrameworkExtraArgs: "-d memory_limit=-1",

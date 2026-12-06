@@ -10,13 +10,10 @@ parameters:
     phpVersion: 80300
 
     paths:
-        - src
+        - lib
         - tests
 
     tmpDir: %currentWorkingDirectory%/runtime
-
-    yii2:
-        config_path: tests/support/phpstan-config.php
 
     # Enable strict advanced checks
     checkImplicitMixed: true

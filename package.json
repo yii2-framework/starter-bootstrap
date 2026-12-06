@@ -1,8 +1,6 @@
 {
     "license": "BSD-3-Clause",
     "dependencies": {
-        "@composer-asset/yii2-extensions--bootstrap6": "file:./vendor/php-forge/composer-asset/yii2-extensions/bootstrap6",
-        "@composer-asset/yiisoft--yii2": "file:./vendor/php-forge/composer-asset/yiisoft/yii2",
         "@fontsource-variable/bricolage-grotesque": "^5.3.0",
         "@fontsource-variable/instrument-sans": "^5.3.0",
         "@fontsource-variable/jetbrains-mono": "^5.3.0"

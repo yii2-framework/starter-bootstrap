@@ -1,58 +1,71 @@
 # Installation guide
 
-## System requirements
+This guide adds the Bootstrap 6 layer to an application created from [`yii2-framework/starter`][starter].
 
-- [`PHP`](https://www.php.net/downloads) 8.3 or higher with the `ctype`, `mbstring`, `pdo_sqlite`, `tokenizer` and
-  `zlib` extensions.
-- `gd` with FreeType support, or `imagick` with PNG support, for the CAPTCHA of the contact page.
-- `intl` for the development dependencies (the debug toolbar).
-- [`Composer`](https://getcomposer.org/download/) for dependency management.
-- [`Yii2`](https://github.com/yiisoft/yii2/tree/22.0) 22.0 development branch, installed by Composer.
+## Requirements
 
-No database server, Node.js or Docker is needed: the application stores its data in SQLite, and Foxy installs the
-Bootstrap 6, jQuery and font packages from the npm registry with PHP alone (`config.foxy.manager` is `native`).
+- An application built from `yii2-framework/starter`, with `php-forge/scaffold` `^0.4`.
+- PHP `8.3` or later. On PHP 8.6 add `--ignore-platform-req=php` to the Composer commands until `ezyang/htmlpurifier`, a
+  requirement of Yii 22.0, allows it.
+- `npm` on the path: [`php-forge/foxy`][foxy] uses it to install Bootstrap 6 and the fonts.
 
-## Create the project
+## 1. Allow the Foxy plugin
 
 ```bash
-composer create-project yii2-framework/starter-bootstrap:^0.1@dev my-app
+composer config allow-plugins.php-forge/foxy true
 ```
 
-After the packages are installed, Composer runs the Yii installer hooks of `composer.json`:
+Composer refuses to install a plugin the project has not allowed, and this layer requires Foxy. Without this line a
+non-interactive `composer require` stops with `php-forge/foxy contains a Composer plugin which is blocked`.
 
-- `config/web.php` receives a random `request.cookieValidationKey`. `composer install` fills the key again whenever it
-  is empty.
-- `runtime/` and `public/assets/` become writable by the owner and group (`0775`), and `yii` becomes executable.
-
-The project's `composer.json` keeps `minimum-stability: stable` and flags only the packages that have no compatible
-release with `@dev`: `yiisoft/yii2`, `yiisoft/yii2-jquery`, `yiisoft/yii2-symfonymailer` and, for development,
-`yiisoft/yii2-gii`.
-
-## Prepare the database
+## 2. Require the layer
 
 ```bash
-./yii migrate
+composer require yii2-framework/starter-bootstrap:^0.1@dev
 ```
 
-The migrations in `src/migrations` create the `user` table in `runtime/db.sqlite` and seed an administrator from the
-`admin.*` values of `config/params.php` (`admin` / `admin` by default). Change these values before running the
-migrations on a server that other people can reach.
+Composer installs the layer, `yii2-extensions/bootstrap6` and `yiisoft/yii2-jquery`. Foxy then merges the npm packages
+they declare into the `package.json` of the project and installs them in `node_modules/`.
 
-## Start the application
+## 3. Add the layer to the project
 
 ```bash
-./yii serve
+vendor/bin/scaffold add yii2-framework/starter-bootstrap          # shows the plan
+vendor/bin/scaffold add yii2-framework/starter-bootstrap --yes    # applies it
 ```
 
-`./yii serve` starts PHP's built-in web server at `http://localhost:8080` with `public/` as the document root; pass
-another address as an argument, for example `./yii serve 127.0.0.1:8081`. For Apache, PHP-FPM, FrankenPHP and
-RoadRunner, see the [runtimes guide](runtimes.md).
+`add` lists the package in `extra.scaffold.allowed-packages` and writes its files:
 
-## Production checklist
+| Destination                          | Mode      | Note                                                  |
+| ------------------------------------ | --------- | ----------------------------------------------------- |
+| `public/css/*.css`, `public/js/*.js` | `replace` | Updated until you edit them.                          |
+| `public/favicon.ico`                 | `replace` | Updated until you replace it.                         |
+| `.gitignore`                         | `append`  | Adds `foxy.lock` and `node_modules`; your lines stay. |
 
-- Remove the `YII_DEBUG` and `YII_ENV` definitions from `public/index.php`, so the defaults (`false` and `prod`) apply.
-- Install without development dependencies: `composer install --no-dev --optimize-autoloader`.
-- Keep `runtime/` and `public/assets/` writable by the web server user, and the rest of the project read-only.
-- Change the seeded administrator password.
+Run `composer update --lock` afterwards, as the command says, so `composer.lock` matches the changed `composer.json`.
 
-[Back to documentation](../README.md#documentation)
+## What needs no configuration
+
+The package registers a bootstrap class that Yii loads from `vendor/yiisoft/extensions.php`. On every request it:
+
+- sets the `@npm` alias to `<project>/node_modules`, unless the application defines it;
+- registers the jQuery client scripts of the core validators and widgets;
+- gives the Bootstrap 6 `ActiveForm` its client script, unless the application defines that class in the container;
+- serves the minified Bootstrap 6 bundles, unless the application configures those bundles itself.
+
+Nothing is added to `config/web.php`. To change one of these settings, configure it in the application; the class leaves
+a configured setting alone.
+
+## Removing the layer
+
+```bash
+vendor/bin/scaffold remove yii2-framework/starter-bootstrap --yes
+vendor/bin/scaffold prune --force
+composer remove yii2-framework/starter-bootstrap
+```
+
+`remove` takes the package out of `allowed-packages`; its files become orphans, and `prune --force` deletes the ones you
+did not edit. The two lines added to `.gitignore` stay.
+
+[foxy]: https://github.com/php-forge/foxy
+[starter]: https://github.com/yii2-framework/starter

@@ -1,0 +1,12 @@
+{
+    "copy": [
+        "public/css",
+        "public/js",
+        "public/favicon.ico",
+        { "from": "stubs/gitignore", "to": ".gitignore" }
+    ],
+    "extends": ["yii2-framework/starter"],
+    "modes": {
+        ".gitignore": "append"
+    }
+}

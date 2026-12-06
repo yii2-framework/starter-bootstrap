@@ -1,0 +1,10 @@
+# Apache 2.4 with mod_rewrite: forwards every request that is not an existing file or directory to index.php, so the
+# pretty URLs configured in config/web.php resolve. The virtual host must allow overrides (AllowOverride FileInfo).
+RewriteEngine on
+
+# if a directory or a file exists, use the request directly
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# otherwise forward the request to index.php
+RewriteRule . index.php

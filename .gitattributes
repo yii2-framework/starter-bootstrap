@@ -20,12 +20,14 @@
 *.svg   text
 
 # ensure those won't be messed up with
+*.ico  binary
 *.png  binary
 *.jpg  binary
 *.gif  binary
 *.ttf  binary
 
-# exclude files from the archive
+# exclude files from the archive; `composer create-project` installs everything else, including the tests and the tool
+# configurations that the scripts and development dependencies of `composer.json` use
 .agents                         export-ignore
 .claude                         export-ignore
 .env                            export-ignore
@@ -36,24 +38,19 @@
 /.editorconfig                  export-ignore
 /.gitattributes                 export-ignore
 /.github                        export-ignore
-/.gitignore                     export-ignore
 /.phpunit.cache                 export-ignore
 /.styleci.yml                   export-ignore
 /.vscode                        export-ignore
 /artifacts                      export-ignore
 /code_coverage                  export-ignore
 /codeception.yml                export-ignore
-/composer-require-checker.json  export-ignore
 /composer.lock                  export-ignore
 /docs                           export-ignore
-/ecs.php                        export-ignore
-/infection.json*                export-ignore
+/foxy.lock                      export-ignore
 /internal                       export-ignore
-/phpstan*.neon*                 export-ignore
-/phpunit.xml.dist               export-ignore
-/rector.php                     export-ignore
-/runtime                        export-ignore
-/tests                          export-ignore
+/node_modules                   export-ignore
+/runtime/*                      export-ignore
+/runtime/.gitignore             -export-ignore
 /vendor                         export-ignore
 
 # avoid merge conflicts in CHANGELOG

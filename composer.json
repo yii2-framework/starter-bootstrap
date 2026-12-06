@@ -46,6 +46,7 @@
     },
     "autoload-dev": {
         "psr-4": {
+            "app\\": "src",
             "yii2\\framework\\starter\\bootstrap\\tests\\": "tests"
         }
     },

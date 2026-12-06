@@ -36,15 +36,13 @@ This package is a [`php-forge/scaffold`][scaffold] provider that layers on [`yii
 declares `extends` on the starter, so its files are applied after the ones of the base application and win the paths
 both ship. Everything else, the actions, the forms, the migrations and the configuration, stays the base's.
 
-- Files copied into the project: the stylesheets and scripts under `public/css` and `public/js`, the favicon and two
-  lines for `.gitignore`.
-- Glue that stays in `vendor/`: a bootstrap class that Yii runs on every request. It registers the `@npm` alias, the
-  jQuery client scripts, the client script of the Bootstrap 6 form and the minified Bootstrap bundles. A setting the
-  application already configures is left as it is.
+- Files copied into the project: the views of every page under `resources/views`, written with the Bootstrap 6 widgets
+  and named as the starter names them; the asset bundles, widgets and two demonstration actions under `src`; the
+  stylesheets and scripts under `public/css` and `public/js`; the favicon; and two lines for `.gitignore`.
+- Glue that stays in `vendor/`: a bootstrap class that Yii runs on every request. It sets the default parameters the
+  views read, registers the `@npm` alias, the jQuery client scripts, the client script of the Bootstrap 6 form and the
+  minified Bootstrap bundles. A setting the application already configures is left as it is.
 - npm packages: [`php-forge/foxy`][foxy] installs Bootstrap 6 and the three self-hosted fonts next to `vendor/`.
-
-> The Bootstrap views are not part of this package yet; they arrive in the next release. Until then the application
-> keeps the views of the starter.
 
 ## Quick start
 

@@ -8,6 +8,7 @@ $ecsConfigBuilder = require __DIR__ . '/vendor/php-forge/coding-standard/src/ecs
 return $ecsConfigBuilder->withPaths(
     [
         __DIR__ . '/lib',
+        __DIR__ . '/src',
         __DIR__ . '/tests',
     ],
 );

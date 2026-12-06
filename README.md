@@ -63,6 +63,7 @@ and how to take the layer out again.
 ## Documentation
 
 - 📚 [Installation Guide](https://github.com/yii2-framework/starter-bootstrap/blob/main/docs/installation.md)
+- 🧪 [Testing Guide](https://github.com/yii2-framework/starter-bootstrap/blob/main/docs/testing.md)
 
 ## AI assistance
 

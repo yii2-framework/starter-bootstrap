@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use app\helpers\Params;
 use yii\helpers\Html;
 use yii2\extensions\bootstrap6\Breadcrumbs;
 
@@ -14,10 +15,9 @@ $this->render('head');
 // pages such as the home page render full-width sections and set this parameter.
 $fullWidth = ($this->params['fullWidth'] ?? false) === true;
 $alerts = $this->render('component/alerts');
-// the home page title is the application name; other pages append it.
-$title = $this->title === null || $this->title === Yii::$app->name
-    ? Yii::$app->name
-    : $this->title . ' | ' . Yii::$app->name;
+// the home page title is the brand; other pages append it.
+$brand = Params::string('app.brand');
+$title = $this->title === null || $this->title === $brand ? $brand : $this->title . ' | ' . $brand;
 ?>
 <?php $this->beginPage() ?>
 <!DOCTYPE html>

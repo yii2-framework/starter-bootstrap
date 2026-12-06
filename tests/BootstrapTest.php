@@ -16,6 +16,7 @@ use yii2\extensions\bootstrap6\ActiveForm;
 use yii2\extensions\bootstrap6\asset\{BootstrapAsset, BootstrapPluginAsset};
 use yii2\framework\starter\bootstrap\Bootstrap;
 
+use function str_replace;
 use function sys_get_temp_dir;
 
 /**
@@ -31,8 +32,16 @@ final class BootstrapTest extends TestCase
         (new Bootstrap())->bootstrap($app);
 
         self::assertSame(
-            [sys_get_temp_dir() . '/node_modules', true, false],
-            [Yii::getAlias('@npm'), Yii::$container->has(ActiveForm::class), $app->has('assetManager', true)],
+            [
+                self::path($app->getBasePath() . '/node_modules'),
+                true,
+                false,
+            ],
+            [
+                self::npmAlias(),
+                Yii::$container->has(ActiveForm::class),
+                $app->has('assetManager', true),
+            ],
             'A console application should get the alias and the definitions, and no asset manager.',
         );
     }
@@ -63,7 +72,7 @@ final class BootstrapTest extends TestCase
                 [BootstrapAsset::class => ['minified' => false], BootstrapPluginAsset::class => false],
             ],
             [
-                Yii::getAlias('@npm'),
+                self::npmAlias(),
                 Yii::$container->getDefinitions()[ActiveForm::class] ?? null,
                 $app->getAssetManager()->bundles,
             ],
@@ -81,13 +90,13 @@ final class BootstrapTest extends TestCase
 
         self::assertSame(
             [
-                sys_get_temp_dir() . '/node_modules',
+                self::path($app->getBasePath() . '/node_modules'),
                 ['clientScript' => ['class' => ActiveFormClientScript::class], 'class' => ActiveForm::class],
                 ['clientScript' => ['class' => ActiveFormClientScript::class], 'class' => CoreActiveForm::class],
                 [BootstrapAsset::class => ['minified' => true], BootstrapPluginAsset::class => ['minified' => true]],
             ],
             [
-                Yii::getAlias('@npm'),
+                self::npmAlias(),
                 $definitions[ActiveForm::class] ?? null,
                 $definitions[CoreActiveForm::class] ?? null,
                 $app->getAssetManager()->bundles,
@@ -115,6 +124,23 @@ final class BootstrapTest extends TestCase
         Yii::setAlias('@npm', null);
 
         parent::tearDown();
+    }
+
+    /**
+     * Returns the `@npm` alias with forward slashes.
+     */
+    private static function npmAlias(): string
+    {
+        return self::path(Yii::getAlias('@npm'));
+    }
+
+    /**
+     * Returns a path with forward slashes, so an expectation holds on Windows too: there the base path of the
+     * application is resolved to its long name with backslashes.
+     */
+    private static function path(string $path): string
+    {
+        return str_replace('\\', '/', $path);
     }
 
     /**

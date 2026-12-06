@@ -1,0 +1,18 @@
+{
+    # plain HTTP for local development; remove this line to let Caddy obtain certificates for a public domain.
+    auto_https off
+
+    frankenphp
+}
+
+:8080 {
+    # loopback only: this configuration is meant for local development.
+    bind 127.0.0.1
+
+    root ./public
+
+    encode zstd br gzip
+
+    # runs public/index.php for every path that is not an existing file, once per request (no worker).
+    php_server
+}

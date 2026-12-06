@@ -1,0 +1,23 @@
+{
+    "target": ".agents/skills",
+    "aliases": [".claude/skills"],
+    "auto-sync": true,
+    "vendor-sources": false,
+    "dependencies": {
+        "composer": {
+            "trusted-replace": true,
+            "trusted": [
+                "ui-awesome/html-attribute",
+                "ui-awesome/html-contracts",
+                "ui-awesome/html-helper",
+                "ui-awesome/html-mixin",
+                "yii2-extensions/bootstrap6",
+                "yii2-extensions/debug",
+                "yii2-extensions/phpstan",
+                "yii2-extensions/psr-bridge",
+                "yii2-extensions/road-runner",
+                "yii2-extensions/skill"
+            ]
+        }
+    }
+}

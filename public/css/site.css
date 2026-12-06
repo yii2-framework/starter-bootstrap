@@ -1,0 +1,729 @@
+/*!
+ * Application stylesheet for Bootstrap 6 (6.0.0-alpha.1).
+ *
+ * The ground and ink are drawn from the Yii mark. Blue is used for links and primary controls.
+ *
+ * Color mode: `js/color-mode.js` always sets `data-bs-theme` on `<html>` (the stored choice, otherwise the system
+ * preference), and the palette is keyed on that attribute with plain values. The `prefers-color-scheme` block is the
+ * fallback for pages where scripts do not run. Bootstrap's own tokens are mapped onto this palette, so its components
+ * follow the same mode.
+ *
+ * The tokens are unlayered so they override Bootstrap's `:root` tokens. Component rules live in Bootstrap's `custom`
+ * cascade layer: they win over Bootstrap components while Bootstrap utilities (`w-100`, `visually-hidden`, ...) still
+ * win over them.
+ */
+
+:root {
+  --yb-ground: #f5f7f4;
+  --yb-surface: #ffffff;
+  --yb-sunk: #eef2ed;
+  --yb-ink: #10283d;
+  --yb-muted: #4c6072;
+  --yb-rule: #d4dad3;
+  --yb-rem: #b8481a;
+  --yb-chg: #2a68ad;
+  --yb-on-chg: #ffffff;
+  --yb-font-display: "Bricolage Grotesque Variable", "Instrument Sans Variable", system-ui, sans-serif;
+  --yb-font-body: "Instrument Sans Variable", "Segoe UI", system-ui, sans-serif;
+  --yb-font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --yb-wrap: 1200px;
+  --yb-gutter: clamp(20px, 3.4vw, 40px);
+
+  /* Bootstrap 6 tokens mapped onto the palette. */
+  --bs-body-font-family: var(--yb-font-body);
+  --bs-body-font-size: 1.0625rem;
+  --bs-body-line-height: 1.6;
+  --bs-font-mono: var(--yb-font-mono);
+  --bs-bg-body: var(--yb-ground);
+  --bs-fg-body: var(--yb-ink);
+  --bs-border-color: var(--yb-rule);
+  --bs-link-color: var(--yb-chg);
+  --bs-link-hover-color: var(--yb-ink);
+  --bs-primary-base: var(--yb-chg);
+  --bs-primary-bg: var(--yb-chg);
+  --bs-primary-fg: var(--yb-chg);
+  --bs-primary-border: var(--yb-chg);
+  --bs-primary-contrast: var(--yb-on-chg);
+  --bs-primary-focus-ring: color-mix(in srgb, var(--yb-chg) 55%, transparent);
+  --bs-btn-input-bg: var(--yb-surface);
+}
+
+:root[data-bs-theme="dark"] {
+  --yb-ground: #0b1722;
+  --yb-surface: #11222f;
+  --yb-sunk: #0e1d29;
+  --yb-ink: #e6edf1;
+  --yb-muted: #a2b4c1;
+  --yb-rule: #22384a;
+  --yb-rem: #f59a68;
+  --yb-chg: #84b8ee;
+  --yb-on-chg: #0b1722;
+}
+
+/* Without JavaScript there is no `data-bs-theme`: follow the system preference. Same values as the block above. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-bs-theme]) {
+    --yb-ground: #0b1722;
+    --yb-surface: #11222f;
+    --yb-sunk: #0e1d29;
+    --yb-ink: #e6edf1;
+    --yb-muted: #a2b4c1;
+    --yb-rule: #22384a;
+    --yb-rem: #f59a68;
+    --yb-chg: #84b8ee;
+    --yb-on-chg: #0b1722;
+  }
+}
+
+@layer custom {
+  /* Base */
+
+  html {
+    scroll-padding-top: 16px;
+  }
+
+  /* The footer stays at the bottom of short pages. */
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .site-main {
+    flex: 1 0 auto;
+  }
+
+  a {
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  /* Plain links only: in this layer a bare `a:hover` would also override Bootstrap's button and nav colors. */
+  a:not([class]):hover {
+    color: var(--yb-ink);
+    text-decoration-thickness: 2px;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--yb-chg);
+    outline-offset: 3px;
+  }
+
+  /* JetBrains Mono ligatures would draw `=>`, `->`, `>=` and `===` as arrows and bars: show the characters typed. */
+  code,
+  pre {
+    font-feature-settings: "calt" 0, "liga" 0;
+    font-variant-ligatures: none;
+  }
+
+  code {
+    font-family: var(--yb-font-mono);
+    font-size: 0.875em;
+    color: var(--yb-ink);
+    overflow-wrap: anywhere;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--yb-font-display);
+    color: var(--yb-ink);
+  }
+
+  .yb-wrap {
+    width: 100%;
+    max-width: var(--yb-wrap);
+    padding-inline: var(--yb-gutter);
+    margin-inline: auto;
+  }
+
+  .skip-link {
+    position: absolute;
+    top: 8px;
+    left: -9999px;
+    z-index: 2000;
+    padding: 10px 16px;
+    color: var(--yb-ground);
+    background: var(--yb-ink);
+    border-radius: 6px;
+  }
+
+  .skip-link:focus {
+    left: 16px;
+    color: var(--yb-ground);
+  }
+
+  .site-main:focus {
+    outline: 0;
+  }
+
+  /* Small heading above a page title on the inner pages: sentence case, body face. */
+  .section-kicker {
+    margin: 0;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--yb-muted);
+  }
+
+  /* Buttons */
+
+  .yb-button {
+    --bs-btn-border-radius: 8px;
+    --bs-btn-min-height: 48px;
+    --bs-btn-padding-x: 20px;
+    gap: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  /* Header */
+
+  .site-header {
+    background: var(--yb-surface);
+    border-bottom: 1px solid var(--yb-rule);
+  }
+
+  .site-navbar {
+    --bs-navbar-bg: var(--yb-surface);
+    --bs-navbar-padding-y: 0;
+  }
+
+  .site-navbar-inner {
+    gap: 24px;
+    min-height: 72px;
+    padding-block: 10px;
+  }
+
+  .site-brand {
+    display: inline-flex;
+    gap: 10px;
+    align-items: center;
+    min-height: 44px;
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--yb-ink);
+  }
+
+  .site-brand:hover {
+    color: var(--yb-ink);
+  }
+
+  .site-nav {
+    gap: 2px;
+  }
+
+  .site-nav .nav-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 12px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--yb-muted);
+    border-radius: 6px;
+  }
+
+  .site-nav .nav-link:hover {
+    color: var(--yb-ink);
+    background: var(--yb-sunk);
+  }
+
+  .site-nav .nav-link.active {
+    font-weight: 600;
+    color: var(--yb-ink);
+    text-decoration: underline 2px var(--yb-chg);
+    text-underline-offset: 0.45em;
+  }
+
+  .site-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-left: auto;
+  }
+
+  .site-logout {
+    margin: 0;
+  }
+
+  .theme-toggle,
+  .site-signup,
+  .site-login {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    font: inherit;
+    font-size: 0.9375rem;
+    color: var(--yb-ink);
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .theme-toggle {
+    padding: 0 14px;
+    font-weight: 500;
+    background: transparent;
+    border: 1px solid var(--yb-rule);
+    border-radius: 999px;
+  }
+
+  .theme-toggle:hover {
+    border-color: var(--yb-ink);
+  }
+
+  .theme-toggle > span {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .theme-toggle-to-light {
+    display: none !important;
+  }
+
+  [data-bs-theme="dark"] .theme-toggle-to-dark {
+    display: none !important;
+  }
+
+  [data-bs-theme="dark"] .theme-toggle-to-light {
+    display: inline-flex !important;
+  }
+
+  .site-signup {
+    --bs-btn-border-color: var(--yb-rule);
+    --bs-btn-hover-border-color: var(--yb-ink);
+    --bs-btn-hover-bg: transparent;
+    --bs-btn-hover-color: var(--yb-ink);
+    padding: 0 16px;
+    font-weight: 600;
+    color: var(--yb-ink);
+    border-radius: 8px;
+  }
+
+  .site-login {
+    padding: 0 12px;
+    font-weight: 500;
+    color: var(--yb-muted);
+    background: transparent;
+    border: 0;
+    border-radius: 6px;
+  }
+
+  .site-login:hover {
+    color: var(--yb-ink);
+    background: var(--yb-sunk);
+  }
+
+  .site-toggler {
+    width: 44px;
+    height: 44px;
+    margin-left: auto;
+    color: var(--yb-ink);
+    border: 1px solid var(--yb-rule);
+    border-radius: 8px;
+  }
+
+  .site-drawer {
+    --bs-drawer-bg: var(--yb-surface);
+  }
+
+  /* A 44px target around Bootstrap's 20px icon. */
+  .site-drawer .btn-close {
+    width: 44px;
+    height: 44px;
+    mask-size: 1.25rem;
+  }
+
+  /*
+   * Below the expand breakpoint (the navbar is the query container) the menu lives in the drawer: stack its content.
+   * From the breakpoint up, Bootstrap renders the drawer body inline as a row.
+   */
+  @container (width < 1024px) {
+    .site-drawer .drawer-body {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .site-drawer .drawer-body .site-actions {
+      flex-direction: column;
+      align-items: stretch;
+      padding-top: 16px;
+      margin-left: 0;
+      border-top: 1px solid var(--yb-rule);
+    }
+
+    .site-drawer .drawer-body .site-logout > button {
+      width: 100%;
+    }
+  }
+
+  @container (width >= 1024px) {
+    .site-drawer .drawer-body {
+      gap: 24px;
+    }
+  }
+
+  /* Without JavaScript the drawer cannot open: show its content in the page flow instead. */
+  html:not(.js) .site-toggler {
+    display: none !important;
+  }
+
+  html:not(.js) .site-drawer {
+    position: static;
+    display: block;
+    width: 100%;
+    max-width: none;
+    max-height: none;
+    visibility: visible;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    transform: none;
+  }
+
+  html:not(.js) .site-drawer .drawer-header,
+  html:not(.js) .theme-toggle {
+    display: none !important;
+  }
+
+  /* Page frame */
+
+  .site-alerts {
+    padding-top: 24px;
+  }
+
+  .site-alerts .alert + .alert,
+  .site-page .alert + .alert {
+    margin-top: 12px;
+  }
+
+  .site-page {
+    padding-block: 32px 80px;
+  }
+
+  .site-page .breadcrumb {
+    margin-bottom: 24px;
+    font-size: 0.9375rem;
+  }
+
+  .site-page > .alert {
+    margin-bottom: 24px;
+  }
+
+  .page-head {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  .page-title,
+  .form-title,
+  .message-title {
+    margin: 0;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .page-title {
+    font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+  }
+
+  .page-lead,
+  .form-lead,
+  .message-text {
+    margin: 0;
+    color: var(--yb-muted);
+  }
+
+  /* Footer */
+
+  .site-footer {
+    background: var(--yb-surface);
+    border-top: 1px solid var(--yb-rule);
+  }
+
+  .site-footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 32px;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 20px;
+    font-size: 0.9375rem;
+    color: var(--yb-muted);
+  }
+
+  .site-footer-copy {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    margin: 0;
+  }
+
+  .site-footer-powered {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    color: var(--yb-muted);
+    text-decoration: none;
+  }
+
+  .site-footer-powered:hover {
+    color: var(--yb-ink);
+  }
+
+  .site-footer-yii {
+    font-weight: 600;
+    color: var(--yb-ink);
+  }
+
+  /* Resource links */
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 24px;
+    margin: 0;
+    font-weight: 600;
+  }
+
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  /* Worker diagnostics */
+
+  .live-request {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .live-intro {
+    margin: 0;
+    font-size: 0.9375rem;
+    color: var(--yb-muted);
+  }
+
+  .live-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 32px;
+    margin: 0;
+  }
+
+  .live-facts > div {
+    min-width: 0;
+  }
+
+  .live-facts dt {
+    font-size: 0.9375rem;
+    font-weight: 400;
+    color: var(--yb-muted);
+  }
+
+  .live-facts dd {
+    margin: 0;
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  .live-facts dd code {
+    font-weight: 500;
+  }
+
+  /* Forms */
+
+  .form-page {
+    display: flex;
+    justify-content: center;
+  }
+
+  .form-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: min(100%, 460px);
+    padding: clamp(24px, 4vw, 40px);
+    background: var(--yb-surface);
+    border: 1px solid var(--yb-rule);
+    border-radius: 10px;
+  }
+
+  .form-card-wide {
+    width: min(100%, 760px);
+  }
+
+  .form-title {
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+  }
+
+  .form-card form {
+    display: grid;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .form-card .form-label,
+  .form-card .form-field > label {
+    font-weight: 600;
+  }
+
+  .form-card .form-control {
+    min-height: 44px;
+  }
+
+  .form-card button[type="submit"] {
+    min-height: 48px;
+    font-weight: 600;
+  }
+
+  /* Error feedback that is not a sibling of the control (the CAPTCHA input sits after its image). */
+  .form-field:has(.is-invalid) > .invalid-feedback {
+    display: block;
+  }
+
+  .form-links,
+  .form-note {
+    margin: 0;
+    font-size: 0.9375rem;
+    color: var(--yb-muted);
+  }
+
+  .form-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+  }
+
+  #contact-form {
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+    column-gap: 16px;
+  }
+
+  #contact-form > :not(.field-contactform-name, .field-contactform-email) {
+    grid-column: 1 / -1;
+  }
+
+  #contact-form > button[type="submit"] {
+    justify-self: start;
+    margin-top: 8px;
+  }
+
+  .field-contactform-verifycode img {
+    cursor: pointer;
+    background: #ffffff;
+    border: 1px solid var(--yb-rule);
+    border-radius: 6px;
+  }
+
+  .field-contactform-verifycode .form-control {
+    max-width: 220px;
+  }
+
+  /* Message and error pages */
+
+  .message-page {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-start;
+    max-width: 720px;
+    padding-block: 24px;
+  }
+
+  .message-page > p {
+    margin: 0;
+  }
+
+  .message-title {
+    font-size: clamp(2rem, 4vw, 3rem);
+  }
+
+  .message-code {
+    font-family: var(--yb-font-display);
+    font-size: clamp(4rem, 10vw, 7rem);
+    font-weight: 800;
+    line-height: 1;
+    color: var(--yb-rem);
+  }
+
+  /* Users grid */
+
+  .users-grid {
+    padding: 8px 16px 16px;
+    overflow-x: auto;
+    background: var(--yb-surface);
+    border: 1px solid var(--yb-rule);
+    border-radius: 10px;
+  }
+
+  .users-grid .table {
+    --bs-table-bg: var(--yb-surface);
+    margin-bottom: 0;
+  }
+
+  .users-grid .filters .form-control {
+    min-width: 8rem;
+  }
+
+  .users-grid .pagination {
+    justify-content: center;
+    margin: 16px 0 0;
+  }
+
+  .users-grid .summary {
+    margin-top: 12px;
+    font-size: 0.9375rem;
+    color: var(--yb-muted);
+    text-align: center;
+  }
+
+  .users-grid .empty {
+    padding: 24px 0;
+    color: var(--yb-muted);
+    text-align: center;
+  }
+
+  .users-grid a.asc::after {
+    content: " \2191";
+  }
+
+  .users-grid a.desc::after {
+    content: " \2193";
+  }
+
+  .not-set {
+    font-style: italic;
+    color: var(--yb-muted);
+  }
+
+  /* Navigation and theme transitions */
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+
+    .site-nav .nav-link,
+    .site-login,
+    .site-signup,
+    .theme-toggle,
+    .yb-button {
+      transition: color 0.15s, background-color 0.15s, border-color 0.15s;
+    }
+  }
+}

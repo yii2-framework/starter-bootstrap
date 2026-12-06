@@ -5,36 +5,36 @@
         <source media="(prefers-color-scheme: light)" srcset="https://www.yiiframework.com/image/design/logo/yii3_full_for_light.svg">
         <img src="https://www.yiiframework.com/image/design/logo/yii3_full_for_light.svg" alt="Yii Framework" width="80%">
     </picture>
-    <h1 align="center">Template</h1>
+    <h1 align="center">Starter Bootstrap</h1>
     <br>
 </p>
 <!-- markdownlint-enable MD041 -->
 
 <p align="center">
-    <a href="https://github.com/yii2-extensions/template/actions/workflows/build.yml" target="_blank">
-        <img src="https://img.shields.io/github/actions/workflow/status/yii2-extensions/template/build.yml?style=for-the-badge&label=PHPUnit&logo=github" alt="PHPUnit">
+    <a href="https://github.com/yii2-framework/starter-bootstrap/actions/workflows/build.yml" target="_blank">
+        <img src="https://img.shields.io/github/actions/workflow/status/yii2-framework/starter-bootstrap/build.yml?style=for-the-badge&label=PHPUnit&logo=github" alt="PHPUnit">
     </a>
-    <a href="https://codecov.io/github/yii2-extensions/template" target="_blank">
-        <img src="https://img.shields.io/codecov/c/github/yii2-extensions/template.svg?style=for-the-badge&logo=codecov&logoColor=white&label=Coverage" alt="Coverage">
+    <a href="https://codecov.io/github/yii2-framework/starter-bootstrap" target="_blank">
+        <img src="https://img.shields.io/codecov/c/github/yii2-framework/starter-bootstrap.svg?style=for-the-badge&logo=codecov&logoColor=white&label=Coverage" alt="Coverage">
     </a>
-    <a href="https://dashboard.stryker-mutator.io/reports/github.com/yii2-extensions/template/main" target="_blank">
-        <img src="https://img.shields.io/endpoint?style=for-the-badge&url=https%3A%2F%2Fbadge-api.stryker-mutator.io%2Fgithub.com%2Fyii2-extensions%2Ftemplate%2Fmain" alt="Mutation Testing">
+    <a href="https://dashboard.stryker-mutator.io/reports/github.com/yii2-framework/starter-bootstrap/main" target="_blank">
+        <img src="https://img.shields.io/endpoint?style=for-the-badge&url=https%3A%2F%2Fbadge-api.stryker-mutator.io%2Fgithub.com%2Fyii2-framework%2Fstarter-bootstrap%2Fmain" alt="Mutation Testing">
     </a>
-    <a href="https://github.com/yii2-extensions/template/actions/workflows/static.yml" target="_blank">
-        <img src="https://img.shields.io/github/actions/workflow/status/yii2-extensions/template/static.yml?style=for-the-badge&label=PHPStan&logo=github" alt="PHPStan">
+    <a href="https://github.com/yii2-framework/starter-bootstrap/actions/workflows/static.yml" target="_blank">
+        <img src="https://img.shields.io/github/actions/workflow/status/yii2-framework/starter-bootstrap/static.yml?style=for-the-badge&label=PHPStan&logo=github" alt="PHPStan">
     </a>
 </p>
 
 <p align="center">
-    <strong>A Yii2 extension template to create your own Yii2 extensions</strong><br>
-    <em>PHPUnit, PHPStan, Infection, ECS, and GitHub Actions ready out of the box</em>
+    <strong>A Yii 22.0 application with Bootstrap 6, ready for <code>composer create-project</code></strong><br>
+    <em>SQLite by default, any PHP runtime, PHPUnit, PHPStan, ECS and GitHub Actions ready out of the box</em>
 </p>
 
 ## Features
 
 <picture>
-    <source media="(min-width: 768px)" srcset="https://raw.githubusercontent.com/yii2-extensions/template/main/docs/svgs/features.svg">
-    <img src="https://raw.githubusercontent.com/yii2-extensions/template/main/docs/svgs/features-mobile.svg" alt="Feature Overview" style="width: 100%;">
+    <source media="(min-width: 768px)" srcset="https://raw.githubusercontent.com/yii2-framework/starter-bootstrap/main/docs/svgs/features.svg">
+    <img src="https://raw.githubusercontent.com/yii2-framework/starter-bootstrap/main/docs/svgs/features-mobile.svg" alt="Feature Overview" style="width: 100%;">
 </picture>
 
 ## Quick start
@@ -42,32 +42,34 @@
 ### Installation
 
 ```bash
-composer require github_username/github_repository-name "yiisoft/yii2:^22.0@dev"
+composer create-project yii2-framework/starter-bootstrap:^0.1@dev my-app
 ```
+
+The project resolves the Yii 22.0 development branch through the stability flags in its `composer.json`. The
+[installation guide](https://github.com/yii2-framework/starter-bootstrap/blob/main/docs/installation.md) lists the PHP
+extensions the application needs.
 
 ### Basic usage
 
-Describe how to use your extension in a basic way.
+Create the SQLite database with the seeded administrator (`admin` / `admin`) and start PHP's built-in web server.
 
-```php
-use yii\template\Example;
-
-$example = new Example();
-
-$legacy = $example->getExample(true);
+```bash
+cd my-app
+./yii migrate
+./yii serve
 ```
+
+The application answers at `http://localhost:8080`. To serve it from RoadRunner workers instead, follow
+[`runtimes/roadrunner/README.md`](runtimes/roadrunner/README.md).
 
 ## Documentation
 
-Practical guides and examples for creating and testing a Yii2 extension.
+Practical guides for installing, configuring, serving and testing the application.
 
-- 📚 [Installation Guide](https://github.com/yii2-extensions/template/blob/main/docs/installation.md)
-- ⚙️ [Configuration Guide](https://github.com/yii2-extensions/template/blob/main/docs/configuration.md)
-- 💡 [Usage Examples](https://github.com/yii2-extensions/template/blob/main/docs/examples.md)
-- 🧪 [Testing Guide](https://github.com/yii2-extensions/template/blob/main/docs/testing.md)
-
-The guides and the [API reference](https://yii2-framework.github.io/docs/extensions/template/reference/) generated from
-the PHPDoc in `src/` are published at <https://yii2-framework.github.io/docs/extensions/template/>.
+- 📚 [Installation Guide](https://github.com/yii2-framework/starter-bootstrap/blob/main/docs/installation.md)
+- ⚙️ [Configuration Guide](https://github.com/yii2-framework/starter-bootstrap/blob/main/docs/configuration.md)
+- 💡 [Runtimes Guide](https://github.com/yii2-framework/starter-bootstrap/blob/main/docs/runtimes.md)
+- 🧪 [Testing Guide](https://github.com/yii2-framework/starter-bootstrap/blob/main/docs/testing.md)
 
 ## AI assistance
 
@@ -79,6 +81,9 @@ verification.
 - 🧭 [`yii2-framework` skill](https://yii2-framework.github.io/docs/guide/skills/yii2-framework/): Yii 22.0 application
   conventions.
 
+`composer install` synchronizes the skills of the trusted packages listed in `skills.json` into `.agents/skills`, with a
+link at `.claude/skills`.
+
 The hosted documentation covers Yii 22.0. If it does not match the installed revision or is unavailable, use the
 [repository guides](#documentation), the source PHPDoc and the [changelog](CHANGELOG.md).
 
@@ -89,14 +94,13 @@ The hosted documentation covers Yii 22.0. If it does not match the installed rev
 
 ## Project status
 
-[![PHPStan Level Max](https://img.shields.io/badge/PHPStan-Level%20Max-4F5D95.svg?style=for-the-badge&logo=github&logoColor=white)](https://github.com/yii2-extensions/template/actions/workflows/static.yml)
-[![Quality](https://img.shields.io/github/actions/workflow/status/yii2-extensions/template/quality.yml?style=for-the-badge&label=Quality&logo=github)](https://github.com/yii2-extensions/template/actions/workflows/quality.yml)
-[![StyleCI](https://img.shields.io/badge/dynamic/xml?url=https%3A%2F%2Fgithub.styleci.io%2Frepos%2F698621511%2Fshield%3Fbranch%3Dmain&query=%2F%2F*%5Blocal-name%28%29%3D%27text%27%5D%5B2%5D&label=StyleCI&style=for-the-badge&logo=github&logoColor=white&color=4F5D95)](https://github.styleci.io/repos/698621511?branch=main)
+[![PHPStan Level Max](https://img.shields.io/badge/PHPStan-Level%20Max-4F5D95.svg?style=for-the-badge&logo=github&logoColor=white)](https://github.com/yii2-framework/starter-bootstrap/actions/workflows/static.yml)
+[![Quality](https://img.shields.io/github/actions/workflow/status/yii2-framework/starter-bootstrap/quality.yml?style=for-the-badge&label=Quality&logo=github)](https://github.com/yii2-framework/starter-bootstrap/actions/workflows/quality.yml)
 
 ## Security
 
-[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/yii2-extensions/template/badge?style=for-the-badge)](https://scorecard.dev/viewer/?uri=github.com/yii2-extensions/template)
-[![Zizmor](https://img.shields.io/github/actions/workflow/status/yii2-extensions/template/security.yml?style=for-the-badge&label=Zizmor&logo=github)](https://github.com/yii2-extensions/template/actions/workflows/security.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/yii2-framework/starter-bootstrap/badge?style=for-the-badge)](https://scorecard.dev/viewer/?uri=github.com/yii2-framework/starter-bootstrap)
+[![Zizmor](https://img.shields.io/github/actions/workflow/status/yii2-framework/starter-bootstrap/security.yml?style=for-the-badge&label=Zizmor&logo=github)](https://github.com/yii2-framework/starter-bootstrap/actions/workflows/security.yml)
 
 ## Built with AI
 

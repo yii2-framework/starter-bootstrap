@@ -1,6 +1,6 @@
 # Testing
 
-This package provides a consistent set of [Composer](https://getcomposer.org/) scripts for local validation.
+This application provides a consistent set of [Composer](https://getcomposer.org/) scripts for local validation.
 
 Tool references:
 
@@ -13,7 +13,7 @@ Tool references:
 - [Infection](https://infection.github.io/) for mutation testing.
 - [Markdownlint-cli2](https://github.com/DavidAnson/markdownlint-cli2) for Markdown linting.
 - [PHPStan](https://phpstan.org/) for static analysis.
-- [PHPUnit](https://phpunit.de/) for unit tests.
+- [PHPUnit](https://phpunit.de/) for unit and functional tests.
 - [Prettier](https://prettier.io/) for Markdown and YAML formatting checks.
 - [Rector](https://github.com/rectorphp/rector) for automated refactoring.
 - [Yamllint](https://github.com/adrienverge/yamllint) for YAML linting.
@@ -91,13 +91,22 @@ Run static analysis.
 composer static
 ```
 
-## Unit tests (PHPUnit)
+## Unit and functional tests (PHPUnit)
 
 Run the full test suite.
 
 ```bash
 composer tests
 ```
+
+The functional tests extend `app\tests\support\WebTestCase`, which runs the web application inside the PHPUnit process:
+each request builds a new application from `tests/support/config.php` (`config/web.php` with test overrides), and the
+response keeps its headers and body in memory. Every test class starts with an empty `runtime/tests` directory and a
+SQLite database migrated from `src/migrations`; within one test, the session carries over from one request to the next.
+In the `test` environment the CAPTCHA accepts the fixed code `testme`.
+
+The suite needs the `gd` extension with FreeType, or `imagick` with PNG support, because the contact page renders the
+CAPTCHA widget.
 
 ## Workflow security checks
 

@@ -1,54 +1,89 @@
 {
-    "name": "yii2-extensions/template",
-    "type": "library",
-    "description": "_____",
-    "homepage": "https://yii2-framework.github.io/docs/extensions/template/",
+    "name": "yii2-framework/starter-bootstrap",
+    "type": "project",
+    "description": "Yii 22 application starter with Bootstrap 6, SQLite and a PHPUnit suite, ready for composer create-project",
+    "homepage": "https://github.com/yii2-framework/starter-bootstrap",
     "keywords": [
-        "_____"
+        "application",
+        "bootstrap6",
+        "project template",
+        "starter",
+        "yii2",
+        "yii22"
     ],
     "license": "BSD-3-Clause",
     "support": {
-        "docs": "https://yii2-framework.github.io/docs/extensions/template/",
-        "issues": "https://github.com/yii2-extensions/template/issues",
-        "source": "https://github.com/yii2-extensions/template"
+        "docs": "https://github.com/yii2-framework/starter-bootstrap/tree/main/docs",
+        "issues": "https://github.com/yii2-framework/starter-bootstrap/issues",
+        "source": "https://github.com/yii2-framework/starter-bootstrap"
     },
     "minimum-stability": "stable",
     "prefer-stable": true,
     "require": {
         "php": ">=8.3",
-        "yiisoft/yii2": "^22.0@dev"
+        "ext-ctype": "*",
+        "ext-tokenizer": "*",
+        "ext-zlib": "*",
+        "php-forge/foxy": "^0.4",
+        "yii2-extensions/bootstrap6": "^0.1",
+        "yiisoft/yii2": "^22.0@dev",
+        "yiisoft/yii2-jquery": "^1.0@dev",
+        "yiisoft/yii2-symfonymailer": "^22.0@dev"
     },
     "require-dev": {
         "infection/infection": "^0.35",
+        "llm/skills": "1.15.0",
         "maglnet/composer-require-checker": "^4.1",
         "php-forge/coding-standard": "^0.3",
         "phpstan/extension-installer": "^1.4",
         "phpstan/phpstan-phpunit": "^2.0",
         "phpstan/phpstan-strict-rules": "^2.0.3",
         "phpunit/phpunit": "^12.5",
-        "yii2-extensions/phpstan": "^0.6"
+        "yii2-extensions/debug": "^0.2",
+        "yii2-extensions/phpstan": "^0.6",
+        "yii2-extensions/skill": "^0.1",
+        "yiisoft/yii2-gii": "^22.0@dev"
     },
     "autoload": {
         "psr-4": {
-            "yii\\template\\": "src"
+            "app\\": "src"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "yii\\template\\tests\\": "tests"
+            "app\\tests\\": "tests"
         }
     },
     "extra": {
         "branch-alias": {
-            "dev-main": "1.0.x-dev"
+            "dev-main": "0.1.x-dev"
+        },
+        "yii\\composer\\Installer::postCreateProject": {
+            "setPermission": [
+                {
+                    "runtime": "0775",
+                    "public/assets": "0775",
+                    "yii": "0755"
+                }
+            ]
+        },
+        "yii\\composer\\Installer::postInstall": {
+            "generateCookieValidationKey": [
+                "config/web.php"
+            ]
         }
     },
     "config": {
         "sort-packages": true,
         "allow-plugins": {
             "infection/extension-installer": true,
+            "llm/skills": true,
+            "php-forge/foxy": true,
             "phpstan/extension-installer": true,
             "yiisoft/yii2-composer": true
+        },
+        "foxy": {
+            "manager": "native"
         }
     },
     "scripts": {
@@ -61,6 +96,13 @@
             "@php -d memory_limit=-1 vendor/bin/infection"
         ],
         "mutation-static": "@mutation --static-analysis-tool=phpstan",
+        "post-create-project-cmd": [
+            "yii\\composer\\Installer::postCreateProject",
+            "yii\\composer\\Installer::postInstall"
+        ],
+        "post-install-cmd": [
+            "yii\\composer\\Installer::postInstall"
+        ],
         "rector": "rector process",
         "rector-check": "rector process --dry-run",
         "static": "phpstan --memory-limit=-1",

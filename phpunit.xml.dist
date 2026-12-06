@@ -11,14 +11,14 @@
   stopOnFailure="false"
 >
   <testsuites>
-    <testsuite name="Application">
+    <testsuite name="Layer">
       <directory>tests</directory>
     </testsuite>
   </testsuites>
 
   <source>
     <include>
-      <directory suffix=".php">./src</directory>
+      <directory suffix=".php">./lib</directory>
     </include>
   </source>
 </phpunit>

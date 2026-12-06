@@ -26,8 +26,7 @@
 *.gif  binary
 *.ttf  binary
 
-# exclude files from the archive; `composer create-project` installs everything else, including the tests and the tool
-# configurations that the scripts and development dependencies of `composer.json` use
+# exclude files from the archive; a project needs only `lib`, `public`, `stubs`, `scaffold.json` and `package.json`
 .agents                         export-ignore
 .claude                         export-ignore
 .env                            export-ignore
@@ -49,8 +48,15 @@
 /foxy.lock                      export-ignore
 /internal                       export-ignore
 /node_modules                   export-ignore
-/runtime/*                      export-ignore
-/runtime/.gitignore             -export-ignore
+/composer-require-checker.json  export-ignore
+/ecs.php                        export-ignore
+/infection.json5                export-ignore
+/phpstan.neon                   export-ignore
+/phpunit.xml.dist               export-ignore
+/rector.php                     export-ignore
+/runtime                        export-ignore
+/skills.json                    export-ignore
+/tests                          export-ignore
 /vendor                         export-ignore
 
 # avoid merge conflicts in CHANGELOG

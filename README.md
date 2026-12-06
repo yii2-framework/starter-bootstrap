@@ -26,50 +26,45 @@
 </p>
 
 <p align="center">
-    <strong>A Yii 22.0 application with Bootstrap 6, ready for <code>composer create-project</code></strong><br>
-    <em>SQLite by default, any PHP runtime, PHPUnit, PHPStan, ECS and GitHub Actions ready out of the box</em>
+    <strong>Bootstrap 6 presentation layer for applications built from <code>yii2-framework/starter</code></strong><br>
+    <em>Ships only what Bootstrap changes: views, styles and scripts, wired without a line of configuration</em>
 </p>
 
-## Features
+## How it works
 
-<picture>
-    <source media="(min-width: 768px)" srcset="https://raw.githubusercontent.com/yii2-framework/starter-bootstrap/main/docs/svgs/features.svg">
-    <img src="https://raw.githubusercontent.com/yii2-framework/starter-bootstrap/main/docs/svgs/features-mobile.svg" alt="Feature Overview" style="width: 100%;">
-</picture>
+This package is a [`php-forge/scaffold`][scaffold] provider that layers on [`yii2-framework/starter`][starter]. It
+declares `extends` on the starter, so its files are applied after the ones of the base application and win the paths
+both ship. Everything else, the actions, the forms, the migrations and the configuration, stays the base's.
+
+- Files copied into the project: the stylesheets and scripts under `public/css` and `public/js`, the favicon and two
+  lines for `.gitignore`.
+- Glue that stays in `vendor/`: a bootstrap class that Yii runs on every request. It registers the `@npm` alias, the
+  jQuery client scripts, the client script of the Bootstrap 6 form and the minified Bootstrap bundles. A setting the
+  application already configures is left as it is.
+- npm packages: [`php-forge/foxy`][foxy] installs Bootstrap 6 and the three self-hosted fonts next to `vendor/`.
+
+> The Bootstrap views are not part of this package yet; they arrive in the next release. Until then the application
+> keeps the views of the starter.
 
 ## Quick start
 
-### Installation
+Start from an application created with `yii2-framework/starter`, then add the layer:
 
 ```bash
-composer create-project yii2-framework/starter-bootstrap:^0.1@dev my-app
+composer config allow-plugins.php-forge/foxy true
+composer require yii2-framework/starter-bootstrap:^0.1@dev
+vendor/bin/scaffold add yii2-framework/starter-bootstrap          # shows what changes in composer.json
+vendor/bin/scaffold add yii2-framework/starter-bootstrap --yes    # applies it and writes the files
 ```
 
-The project resolves the Yii 22.0 development branch through the stability flags in its `composer.json`. The
-[installation guide](https://github.com/yii2-framework/starter-bootstrap/blob/main/docs/installation.md) lists the PHP
-extensions the application needs.
-
-### Basic usage
-
-Create the SQLite database with the seeded administrator (`admin` / `admin`) and start PHP's built-in web server.
-
-```bash
-cd my-app
-./yii migrate
-./yii serve
-```
-
-The application answers at `http://localhost:8080`. To serve it from RoadRunner workers instead, follow
-[`runtimes/roadrunner/README.md`](runtimes/roadrunner/README.md).
+Composer has to know that the Foxy plugin is allowed before it installs it, which is why the first command comes first.
+Foxy needs `npm` on the path. The
+[installation guide](https://github.com/yii2-framework/starter-bootstrap/blob/main/docs/installation.md) has the details
+and how to take the layer out again.
 
 ## Documentation
 
-Practical guides for installing, configuring, serving and testing the application.
-
 - 📚 [Installation Guide](https://github.com/yii2-framework/starter-bootstrap/blob/main/docs/installation.md)
-- ⚙️ [Configuration Guide](https://github.com/yii2-framework/starter-bootstrap/blob/main/docs/configuration.md)
-- 💡 [Runtimes Guide](https://github.com/yii2-framework/starter-bootstrap/blob/main/docs/runtimes.md)
-- 🧪 [Testing Guide](https://github.com/yii2-framework/starter-bootstrap/blob/main/docs/testing.md)
 
 ## AI assistance
 
@@ -118,3 +113,7 @@ The hosted documentation covers Yii 22.0. If it does not match the installed rev
 ## License
 
 [![License](https://img.shields.io/badge/License-BSD--3--Clause-brightgreen.svg?style=for-the-badge&logo=opensourceinitiative&logoColor=white&labelColor=555555)](LICENSE)
+
+[foxy]: https://github.com/php-forge/foxy
+[scaffold]: https://github.com/php-forge/scaffold
+[starter]: https://github.com/yii2-framework/starter

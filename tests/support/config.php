@@ -18,7 +18,7 @@ use yii\caching\ArrayCache;
 use yii\mail\MailerInterface;
 use yii\rbac\PhpManager;
 use yii\symfonymailer\{Mailer, Message};
-use yii\web\JsonParser;
+use yii\web\{JqueryAsset, JsonParser};
 use yii2\extensions\bootstrap6\asset\{BootstrapAsset, BootstrapPluginAsset};
 use yii2\framework\starter\bootstrap\Bootstrap;
 use yii2\framework\starter\bootstrap\tests\support\TestResponse;
@@ -51,6 +51,7 @@ return [
                 BootstrapAsset::class => false,
                 BootstrapPluginAsset::class => false,
                 FontAsset::class => false,
+                JqueryAsset::class => false,
             ],
         ],
         'authManager' => [

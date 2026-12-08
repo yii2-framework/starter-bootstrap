@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace yii2\framework\starter\bootstrap\tests;
+namespace yii2\framework\starter\frontend\tests;
 
 use app\controllers\UserController;
 use app\models\LoginForm;
-use yii2\framework\starter\bootstrap\tests\support\WebTestCase;
+use yii2\framework\starter\frontend\tests\support\WebTestCase;
 
 /**
  * Functional tests for the login flow of {@see UserController} and {@see LoginForm}, using the administrator account

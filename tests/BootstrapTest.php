@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace yii2\framework\starter\bootstrap\tests;
+namespace yii2\framework\starter\frontend\tests;
 
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
@@ -14,7 +14,7 @@ use yii\web\Application as WebApplication;
 use yii\widgets\ActiveForm as CoreActiveForm;
 use yii2\extensions\bootstrap6\ActiveForm;
 use yii2\extensions\bootstrap6\asset\{BootstrapAsset, BootstrapPluginAsset};
-use yii2\framework\starter\bootstrap\Bootstrap;
+use yii2\framework\starter\frontend\bootstrap\Bootstrap;
 
 use function str_replace;
 use function sys_get_temp_dir;

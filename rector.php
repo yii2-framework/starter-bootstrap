@@ -12,7 +12,8 @@ return static function (RectorConfig $rectorConfig): void {
     $rectorConfig->paths(
         [
             __DIR__ . '/lib',
-            __DIR__ . '/src',
+            __DIR__ . '/layers/bootstrap/config',
+            __DIR__ . '/layers/bootstrap/src',
             __DIR__ . '/tests',
         ],
     );

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace yii2\framework\starter\bootstrap\tests\support;
+namespace yii2\framework\starter\frontend\tests\support;
 
 use yii\web\Response;
 

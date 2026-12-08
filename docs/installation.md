@@ -1,40 +1,37 @@
 # Installation guide
 
-This guide adds the Bootstrap 6 layer to an application created from [`yii2-framework/starter`][starter].
+This guide adds the `bootstrap` layer of `yii2-framework/starter-frontend` to an application created from
+[`yii2-framework/starter`][starter].
 
 ## Requirements
 
-- An application built from `yii2-framework/starter`, with `php-forge/scaffold` `^0.4`.
+- An application built from `yii2-framework/starter`, with [`php-forge/scaffold`][scaffold] `^0.5`: layers and the
+  Composer requirements a layer contributes need that version.
 - PHP `8.3` or later. On PHP 8.6 add `--ignore-platform-req=php` to the Composer commands until `ezyang/htmlpurifier`, a
   requirement of Yii 22.0, allows it.
 - `npm` on the path: [`php-forge/foxy`][foxy] uses it to install Bootstrap 6 and the fonts.
 
-## 1. Allow the Foxy plugin
+## 1. Require the package
 
 ```bash
-composer config allow-plugins.php-forge/foxy true
+composer require yii2-framework/starter-frontend:^0.1@dev
 ```
 
-Composer refuses to install a plugin the project has not allowed, and this layer requires Foxy. Without this line a
-non-interactive `composer require` stops with `php-forge/foxy contains a Composer plugin which is blocked`.
+The package requires only the starter and Yii. What a layer needs comes with the layer in the next step, so nothing
+Bootstrap-specific is installed yet.
 
-## 2. Require the layer
+## 2. Add the `bootstrap` layer
 
 ```bash
-composer require yii2-framework/starter-bootstrap:^0.1@dev
+vendor/bin/scaffold add yii2-framework/starter-frontend --layer=bootstrap          # shows the plan
+vendor/bin/scaffold add yii2-framework/starter-frontend --layer=bootstrap --yes    # applies it
 ```
 
-Composer installs the layer, `yii2-extensions/bootstrap6` and `yiisoft/yii2-jquery`. Foxy then merges the npm packages
-they declare into the `package.json` of the project and installs them in `node_modules/`.
+`add` changes `composer.json` and then writes the files of the layer:
 
-## 3. Add the layer to the project
-
-```bash
-vendor/bin/scaffold add yii2-framework/starter-bootstrap          # shows the plan
-vendor/bin/scaffold add yii2-framework/starter-bootstrap --yes    # applies it
-```
-
-`add` lists the package in `extra.scaffold.allowed-packages` and writes its files:
+- it lists the package in `extra.scaffold.allowed-packages` and records the layer in `extra.scaffold.layer`;
+- it requires `php-forge/foxy`, `yii2-extensions/bootstrap6` and `yiisoft/yii2-jquery`, and allows the Foxy plugin in
+  `config.allow-plugins`. A package or a setting the project already has keeps its value.
 
 | Destination                                                     | Mode      | Note                                                                                                        |
 | --------------------------------------------------------------- | --------- | ----------------------------------------------------------------------------------------------------------- |
@@ -43,9 +40,21 @@ vendor/bin/scaffold add yii2-framework/starter-bootstrap --yes    # applies it
 | `src/usecases/HealthAction.php`, `src/usecases/QuoteAction.php` | `replace` | The two routes the home page demonstrates: `/health` and `/quote`.                                          |
 | `public/css/*.css`, `public/js/*.js`                            | `replace` | Updated until you edit them.                                                                                |
 | `public/favicon.ico`                                            | `replace` | Updated until you replace it.                                                                               |
+| `config/bootstrap/frontend.php`                                 | `replace` | Registers the glue class; see [What needs no configuration](#what-needs-no-configuration).                  |
+| `package.json`                                                  | `append`  | Adds the npm packages of the three fonts; your entries stay.                                                |
 | `.gitignore`                                                    | `append`  | Adds `foxy.lock` and `node_modules`; your lines stay.                                                       |
 
-Run `composer update --lock` afterwards, as the command says, so `composer.lock` matches the changed `composer.json`.
+## 3. Install the requirements
+
+```bash
+composer update
+```
+
+`add` never runs Composer, so it ends by naming the new packages. `composer update` installs them and Foxy with them;
+Foxy then merges the npm package of `yii2-extensions/bootstrap6` into `package.json` and installs Bootstrap 6 and the
+fonts in `node_modules/`. Until this step the pages fail, because the files of the layer use classes that are not
+installed yet. `add` also suggests `composer update --lock`; that option only refreshes the lock file and installs none
+of the new packages, so run the full `composer update`.
 
 ## Parameters
 
@@ -63,7 +72,8 @@ in `config/params.php` of the project replaces it:
 
 ## What needs no configuration
 
-The package registers a bootstrap class that Yii loads from `vendor/yiisoft/extensions.php`. On every request it:
+The layer writes `config/bootstrap/frontend.php`, which returns the glue class of this package. `config/web.php` of the
+starter appends it to the application `bootstrap` list, so Yii runs it on every web request. It:
 
 - sets the default parameters above, without replacing one the application defines;
 - sets the `@npm` alias to `<project>/node_modules`, unless the application defines it;
@@ -72,18 +82,44 @@ The package registers a bootstrap class that Yii loads from `vendor/yiisoft/exte
 - serves the minified Bootstrap 6 bundles, unless the application configures those bundles itself.
 
 Nothing is added to `config/web.php`. To change one of these settings, configure it in the application; the class leaves
-a configured setting alone.
+a configured setting alone. The console application does not run the class: nothing it does concerns a console command.
 
 ## Removing the layer
 
 ```bash
-vendor/bin/scaffold remove yii2-framework/starter-bootstrap --yes
+vendor/bin/scaffold remove yii2-framework/starter-frontend --yes
 vendor/bin/scaffold prune --force
-composer remove yii2-framework/starter-bootstrap
+composer remove yii2-framework/starter-frontend
 ```
 
-`remove` takes the package out of `allowed-packages`; its files become orphans, and `prune --force` deletes the ones you
-did not edit. The two lines added to `.gitignore` stay.
+`remove` takes the package out of `allowed-packages` and the layer out of `extra.scaffold.layer`. The views the starter
+also ships go back to the starter's; the other files of the layer become orphans, and `prune --force` deletes the ones
+you did not edit. Run it before `composer remove`: until then `config/bootstrap/frontend.php` still registers the glue
+class, and once the package is gone every web request fails with `Failed to instantiate component or class`.
+
+What stays, for you to review:
+
+- the lines added to `.gitignore` and the entries of `package.json`, which Foxy also changes;
+- the requirements and the plugin permission the layer added to `composer.json`; `remove` names each one. Take them out
+  with `composer remove php-forge/foxy yii2-extensions/bootstrap6 yiisoft/yii2-jquery` when nothing else uses them.
+
+## Moving from `yii2-framework/starter-bootstrap`
+
+This package was named `yii2-framework/starter-bootstrap` before it shipped layers. A project that took it moves to the
+`bootstrap` layer with:
+
+```bash
+composer require yii2-framework/starter-frontend:^0.1@dev
+vendor/bin/scaffold remove yii2-framework/starter-bootstrap --yes
+vendor/bin/scaffold add yii2-framework/starter-frontend --layer=bootstrap --yes
+composer remove yii2-framework/starter-bootstrap
+composer update
+```
+
+The files of the old package become orphans for a moment, and the layer takes them back with the same content; the layer
+also adds `config/bootstrap/frontend.php` and the font entries of `package.json`. Edited files stay yours, as on any
+update.
 
 [foxy]: https://github.com/php-forge/foxy
+[scaffold]: https://github.com/php-forge/scaffold
 [starter]: https://github.com/yii2-framework/starter

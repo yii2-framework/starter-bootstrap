@@ -11,7 +11,8 @@ parameters:
 
     paths:
         - lib
-        - src
+        - layers/bootstrap/config
+        - layers/bootstrap/src
         - tests
 
     tmpDir: %currentWorkingDirectory%/runtime

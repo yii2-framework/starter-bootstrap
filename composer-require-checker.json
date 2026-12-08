@@ -1,6 +1,11 @@
 {
     "symbol-whitelist": [
-        "YII_ENV_TEST"
+        "YII_ENV_TEST",
+        "yii\\jquery\\Bootstrap",
+        "yii\\jquery\\widgets\\ActiveFormClientScript",
+        "yii2\\extensions\\bootstrap6\\ActiveForm",
+        "yii2\\extensions\\bootstrap6\\asset\\BootstrapAsset",
+        "yii2\\extensions\\bootstrap6\\asset\\BootstrapPluginAsset"
     ],
     "php-core-extensions": [
         "Core",

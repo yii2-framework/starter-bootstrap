@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace yii2\framework\starter\bootstrap\tests;
+namespace yii2\framework\starter\frontend\tests;
 
 use Yii;
-use yii2\framework\starter\bootstrap\tests\support\WebTestCase;
+use yii2\framework\starter\frontend\tests\support\WebTestCase;
 
 /**
  * Functional tests for the account pages of this layer: each view of the base's contract renders with its form, and

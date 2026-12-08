@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace yii2\framework\starter\bootstrap\tests\support;
+namespace yii2\framework\starter\frontend\tests\support;
 
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
@@ -135,7 +135,7 @@ abstract class WebTestCase extends TestCase
             'REMOTE_ADDR' => '127.0.0.1',
             'REQUEST_METHOD' => $method,
             'REQUEST_URI' => $uri,
-            'SCRIPT_FILENAME' => dirname(__DIR__, 2) . '/public/index.php',
+            'SCRIPT_FILENAME' => dirname(__DIR__, 2) . '/layers/bootstrap/public/index.php',
             'SCRIPT_NAME' => '/index.php',
             'SERVER_NAME' => 'localhost',
             'SERVER_PORT' => '80',

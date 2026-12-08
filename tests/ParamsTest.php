@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace yii2\framework\starter\bootstrap\tests;
+namespace yii2\framework\starter\frontend\tests;
 
 use app\helpers\Params;
 use PHPUnit\Framework\TestCase;

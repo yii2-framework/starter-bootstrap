@@ -1,14 +1,36 @@
 {
-    "copy": [
-        "public/css",
-        "public/js",
-        "public/favicon.ico",
-        "resources/views",
-        "src",
-        { "from": "stubs/gitignore", "to": ".gitignore" }
-    ],
-    "extends": ["yii2-framework/starter"],
-    "modes": {
-        ".gitignore": "append"
+    "layers": {
+        "bootstrap": {
+            "summary": "Bootstrap 6 views, styles and scripts.",
+            "requires-tools": ["npm"],
+            "copy": [
+                {
+                    "from": "layers/bootstrap/config/bootstrap/frontend.php",
+                    "to": "config/bootstrap/frontend.php"
+                },
+                { "from": "layers/bootstrap/public", "to": "public" },
+                { "from": "layers/bootstrap/resources", "to": "resources" },
+                { "from": "layers/bootstrap/src", "to": "src" },
+                { "from": "layers/bootstrap/stubs/gitignore", "to": ".gitignore" },
+                { "from": "layers/bootstrap/stubs/package.json", "to": "package.json" }
+            ],
+            "extends": ["yii2-framework/starter"],
+            "modes": {
+                ".gitignore": "append",
+                "package.json": "append"
+            },
+            "composer": {
+                "require": {
+                    "php-forge/foxy": "^0.4",
+                    "yii2-extensions/bootstrap6": "^0.1",
+                    "yiisoft/yii2-jquery": "^1.0@dev"
+                },
+                "config": {
+                    "allow-plugins": {
+                        "php-forge/foxy": true
+                    }
+                }
+            }
+        }
     }
 }

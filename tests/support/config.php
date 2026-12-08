@@ -4,7 +4,8 @@ declare(strict_types=1);
 
 /**
  * Web application for the PHPUnit suite: the classes, migrations, parameters and RBAC files of
- * `yii2-framework/starter` in `vendor/`, with the views and the glue class of this layer.
+ * `yii2-framework/starter` in `vendor/`, with the files of the `bootstrap` layer under `layers/bootstrap` as its base
+ * path and the glue class its `config/bootstrap/frontend.php` registers.
  *
  * The runtime directory and the SQLite database live under the directory
  * {@see WebTestCase::runtimePath()} returns; the cookie validation key is fixed, CSRF
@@ -21,11 +22,11 @@ use yii\rbac\PhpManager;
 use yii\symfonymailer\{Mailer, Message};
 use yii\web\{JqueryAsset, JsonParser};
 use yii2\extensions\bootstrap6\asset\{BootstrapAsset, BootstrapPluginAsset};
-use yii2\framework\starter\bootstrap\Bootstrap;
-use yii2\framework\starter\bootstrap\tests\support\{TestResponse, WebTestCase};
+use yii2\framework\starter\frontend\tests\support\{TestResponse, WebTestCase};
 
 $root = dirname(__DIR__, 2);
 
+$layer = "{$root}/layers/bootstrap";
 $starter = "{$root}/vendor/yii2-framework/starter";
 
 /** @var array<string, mixed> $params */
@@ -33,14 +34,17 @@ $params = require "{$starter}/config/params.php";
 
 return [
     'id' => 'layer-tests',
-    'basePath' => $root,
+    'basePath' => $layer,
     'runtimePath' => WebTestCase::runtimePath(),
+    // the base path is the layer, so `@vendor`, where Yii reads `yiisoft/extensions.php`, has to be named.
+    'vendorPath' => "{$root}/vendor",
     'actionNamespace' => 'app\\usecases',
     'aliases' => [
         // the home page shows an excerpt of `config/web.php`, a file of the project that this repository does not have.
         '@app/config' => __DIR__ . '/app-config',
     ],
-    'bootstrap' => [Bootstrap::class],
+    // the list a project gets from the fragment of the layer, as `config/web.php` of the starter appends it.
+    'bootstrap' => require "{$layer}/config/bootstrap/frontend.php",
     'defaultRoute' => 'site/home',
     'params' => $params,
     'viewPath' => '@app/resources/views',

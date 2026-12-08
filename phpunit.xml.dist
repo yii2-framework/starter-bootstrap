@@ -11,7 +11,7 @@
   stopOnFailure="false"
 >
   <testsuites>
-    <testsuite name="Layer">
+    <testsuite name="StarterFrontend">
       <directory>tests</directory>
     </testsuite>
   </testsuites>
@@ -19,7 +19,7 @@
   <source>
     <include>
       <directory suffix=".php">./lib</directory>
-      <directory suffix=".php">./src</directory>
+      <directory suffix=".php">./layers/bootstrap/src</directory>
     </include>
   </source>
 </phpunit>

@@ -5,65 +5,75 @@
         <source media="(prefers-color-scheme: light)" srcset="https://www.yiiframework.com/image/design/logo/yii3_full_for_light.svg">
         <img src="https://www.yiiframework.com/image/design/logo/yii3_full_for_light.svg" alt="Yii Framework" width="80%">
     </picture>
-    <h1 align="center">Starter Bootstrap</h1>
+    <h1 align="center">Starter Frontend</h1>
     <br>
 </p>
 <!-- markdownlint-enable MD041 -->
 
 <p align="center">
-    <a href="https://github.com/yii2-framework/starter-bootstrap/actions/workflows/build.yml" target="_blank">
-        <img src="https://img.shields.io/github/actions/workflow/status/yii2-framework/starter-bootstrap/build.yml?style=for-the-badge&label=PHPUnit&logo=github" alt="PHPUnit">
+    <a href="https://github.com/yii2-framework/starter-frontend/actions/workflows/build.yml" target="_blank">
+        <img src="https://img.shields.io/github/actions/workflow/status/yii2-framework/starter-frontend/build.yml?style=for-the-badge&label=PHPUnit&logo=github" alt="PHPUnit">
     </a>
-    <a href="https://codecov.io/github/yii2-framework/starter-bootstrap" target="_blank">
-        <img src="https://img.shields.io/codecov/c/github/yii2-framework/starter-bootstrap.svg?style=for-the-badge&logo=codecov&logoColor=white&label=Coverage" alt="Coverage">
+    <a href="https://codecov.io/github/yii2-framework/starter-frontend" target="_blank">
+        <img src="https://img.shields.io/codecov/c/github/yii2-framework/starter-frontend.svg?style=for-the-badge&logo=codecov&logoColor=white&label=Coverage" alt="Coverage">
     </a>
-    <a href="https://dashboard.stryker-mutator.io/reports/github.com/yii2-framework/starter-bootstrap/main" target="_blank">
-        <img src="https://img.shields.io/endpoint?style=for-the-badge&url=https%3A%2F%2Fbadge-api.stryker-mutator.io%2Fgithub.com%2Fyii2-framework%2Fstarter-bootstrap%2Fmain" alt="Mutation Testing">
+    <a href="https://dashboard.stryker-mutator.io/reports/github.com/yii2-framework/starter-frontend/main" target="_blank">
+        <img src="https://img.shields.io/endpoint?style=for-the-badge&url=https%3A%2F%2Fbadge-api.stryker-mutator.io%2Fgithub.com%2Fyii2-framework%2Fstarter-frontend%2Fmain" alt="Mutation Testing">
     </a>
-    <a href="https://github.com/yii2-framework/starter-bootstrap/actions/workflows/static.yml" target="_blank">
-        <img src="https://img.shields.io/github/actions/workflow/status/yii2-framework/starter-bootstrap/static.yml?style=for-the-badge&label=PHPStan&logo=github" alt="PHPStan">
+    <a href="https://github.com/yii2-framework/starter-frontend/actions/workflows/static.yml" target="_blank">
+        <img src="https://img.shields.io/github/actions/workflow/status/yii2-framework/starter-frontend/static.yml?style=for-the-badge&label=PHPStan&logo=github" alt="PHPStan">
     </a>
 </p>
 
 <p align="center">
-    <strong>Bootstrap 6 presentation layer for applications built from <code>yii2-framework/starter</code></strong><br>
-    <em>Ships only what Bootstrap changes: views, styles and scripts, wired without a line of configuration</em>
+    <strong>Frontend layers for applications built from <code>yii2-framework/starter</code></strong><br>
+    <em>Pick one layer: today Bootstrap 6 views, styles and scripts, wired without a line of configuration</em>
 </p>
 
 ## How it works
 
-This package is a [`php-forge/scaffold`][scaffold] provider that layers on [`yii2-framework/starter`][starter]. It
-declares `extends` on the starter, so its files are applied after the ones of the base application and win the paths
-both ship. Everything else, the actions, the forms, the migrations and the configuration, stays the base's.
+This package is a [`php-forge/scaffold`][scaffold] provider for the frontend of an application built from
+[`yii2-framework/starter`][starter]. It ships its files only through named layers, and a project takes one of them:
 
-- Files copied into the project: the views of every page under `resources/views`, written with the Bootstrap 6 widgets
-  and named as the starter names them; the asset bundles, widgets and two demonstration actions under `src`; the
-  stylesheets and scripts under `public/css` and `public/js`; the favicon; and two lines for `.gitignore`.
-- Glue that stays in `vendor/`: a bootstrap class that Yii runs on every request. It sets the default parameters the
-  views read, registers the `@npm` alias, the jQuery client scripts, the client script of the Bootstrap 6 form and the
-  minified Bootstrap bundles. A setting the application already configures is left as it is.
-- npm packages: [`php-forge/foxy`][foxy] installs Bootstrap 6 and the three self-hosted fonts next to `vendor/`.
+| Layer       | What it ships                          | Needs |
+| ----------- | -------------------------------------- | ----- |
+| `bootstrap` | Bootstrap 6 views, styles and scripts. | `npm` |
+
+`scaffold.json` declares everything a layer brings, so nothing about it is written anywhere else. The `bootstrap` layer:
+
+- extends the starter, so its files are applied after the ones of the base application and win the paths both ship.
+  Everything else, the actions, the forms, the migrations and the configuration, stays the base's;
+- copies the views of every page under `resources/views`, written with the Bootstrap 6 widgets and named as the starter
+  names them; the asset bundles, widgets and two demonstration actions under `src`; the stylesheets and scripts under
+  `public/css` and `public/js`; the favicon; two lines for `.gitignore`; and the npm packages of the fonts in
+  `package.json`;
+- adds `config/bootstrap/frontend.php`, which registers the glue class of this package in the application `bootstrap`
+  list through the extension point of the starter. The class sets the default parameters the views read, the `@npm`
+  alias, the jQuery client scripts, the client script of the Bootstrap 6 form and the minified Bootstrap bundles. A
+  setting the application already configures is left as it is;
+- requires `yii2-extensions/bootstrap6`, `yiisoft/yii2-jquery` and [`php-forge/foxy`][foxy], and allows the Foxy plugin,
+  which installs Bootstrap 6 and the three self-hosted fonts in `node_modules/`.
 
 ## Quick start
 
-Start from an application created with `yii2-framework/starter`, then add the layer:
+Start from an application created with `yii2-framework/starter` and `php-forge/scaffold` `^0.5`, then add the layer:
 
 ```bash
-composer config allow-plugins.php-forge/foxy true
-composer require yii2-framework/starter-bootstrap:^0.1@dev
-vendor/bin/scaffold add yii2-framework/starter-bootstrap          # shows what changes in composer.json
-vendor/bin/scaffold add yii2-framework/starter-bootstrap --yes    # applies it and writes the files
+composer require yii2-framework/starter-frontend:^0.1@dev
+vendor/bin/scaffold add yii2-framework/starter-frontend --layer=bootstrap          # shows the plan
+vendor/bin/scaffold add yii2-framework/starter-frontend --layer=bootstrap --yes    # applies it and writes the files
+composer update
 ```
 
-Composer has to know that the Foxy plugin is allowed before it installs it, which is why the first command comes first.
-Foxy needs `npm` on the path. The
-[installation guide](https://github.com/yii2-framework/starter-bootstrap/blob/main/docs/installation.md) has the details
+`add` writes the requirements and the plugin permission of the layer into `composer.json`; `composer update` installs
+them, and Foxy then installs the npm packages. Foxy needs `npm` on the path. The
+[installation guide](https://github.com/yii2-framework/starter-frontend/blob/main/docs/installation.md) has the details
 and how to take the layer out again.
 
 ## Documentation
 
-- 📚 [Installation Guide](https://github.com/yii2-framework/starter-bootstrap/blob/main/docs/installation.md)
-- 🧪 [Testing Guide](https://github.com/yii2-framework/starter-bootstrap/blob/main/docs/testing.md)
+- 📚 [Installation Guide](https://github.com/yii2-framework/starter-frontend/blob/main/docs/installation.md)
+- 🧪 [Testing Guide](https://github.com/yii2-framework/starter-frontend/blob/main/docs/testing.md)
 
 ## AI assistance
 
@@ -88,13 +98,13 @@ The hosted documentation covers Yii 22.0. If it does not match the installed rev
 
 ## Project status
 
-[![PHPStan Level Max](https://img.shields.io/badge/PHPStan-Level%20Max-4F5D95.svg?style=for-the-badge&logo=github&logoColor=white)](https://github.com/yii2-framework/starter-bootstrap/actions/workflows/static.yml)
-[![Quality](https://img.shields.io/github/actions/workflow/status/yii2-framework/starter-bootstrap/quality.yml?style=for-the-badge&label=Quality&logo=github)](https://github.com/yii2-framework/starter-bootstrap/actions/workflows/quality.yml)
+[![PHPStan Level Max](https://img.shields.io/badge/PHPStan-Level%20Max-4F5D95.svg?style=for-the-badge&logo=github&logoColor=white)](https://github.com/yii2-framework/starter-frontend/actions/workflows/static.yml)
+[![Quality](https://img.shields.io/github/actions/workflow/status/yii2-framework/starter-frontend/quality.yml?style=for-the-badge&label=Quality&logo=github)](https://github.com/yii2-framework/starter-frontend/actions/workflows/quality.yml)
 
 ## Security
 
-[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/yii2-framework/starter-bootstrap/badge?style=for-the-badge)](https://scorecard.dev/viewer/?uri=github.com/yii2-framework/starter-bootstrap)
-[![Zizmor](https://img.shields.io/github/actions/workflow/status/yii2-framework/starter-bootstrap/security.yml?style=for-the-badge&label=Zizmor&logo=github)](https://github.com/yii2-framework/starter-bootstrap/actions/workflows/security.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/yii2-framework/starter-frontend/badge?style=for-the-badge)](https://scorecard.dev/viewer/?uri=github.com/yii2-framework/starter-frontend)
+[![Zizmor](https://img.shields.io/github/actions/workflow/status/yii2-framework/starter-frontend/security.yml?style=for-the-badge&label=Zizmor&logo=github)](https://github.com/yii2-framework/starter-frontend/actions/workflows/security.yml)
 
 ## Built with AI
 

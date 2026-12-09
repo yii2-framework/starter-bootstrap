@@ -35,6 +35,7 @@ use function getenv;
 use function hash;
 use function is_array;
 use function is_string;
+use function realpath;
 use function sort;
 use function str_replace;
 use function unlink;
@@ -142,7 +143,7 @@ final class InertiaBootstrapTest extends TestCase
         $configuration = $this->viteConfiguration($app);
 
         self::assertSame(
-            "{$this->webroot}/build/.vite/manifest.json",
+            realpath($this->webroot) . '/build/.vite/manifest.json',
             $configuration instanceof ProductionConfiguration ? $configuration->manifestPath : null,
             'The manifest path must be absolute.',
         );
@@ -313,11 +314,12 @@ final class InertiaBootstrapTest extends TestCase
         self::assertSame(
             [
                 Bootstrap::ROOT_VIEW,
-                "{$this->webroot}/build/.vite/manifest.json",
+                // the glue resolves the web root, so on Windows the path has its separators.
+                realpath($this->webroot) . '/build/.vite/manifest.json',
                 '/base/build',
                 ['resources/js/app.jsx'],
                 Vite::class,
-                dirname(__DIR__) . '/vendor/yii2-extensions/inertia/src',
+                str_replace('\\', '/', dirname(__DIR__)) . '/vendor/yii2-extensions/inertia/src',
             ],
             [
                 $manager->rootView,

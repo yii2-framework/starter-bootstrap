@@ -32,6 +32,90 @@
                     }
                 }
             }
+        },
+        "inertia-react": {
+            "summary": "Inertia 3 pages in React 19 with Tailwind CSS 4 and shadcn/ui, built with Vite 8.",
+            "requires-tools": ["npm"],
+            "copy": [
+                { "from": "layers/inertia/config", "to": "config" },
+                { "from": "layers/inertia/public", "to": "public" },
+                { "from": "layers/inertia/resources", "to": "resources" },
+                { "from": "layers/inertia/src", "to": "src" },
+                { "from": "layers/inertia/stubs/gitignore", "to": ".gitignore" },
+                {
+                    "from": "layers/inertia-react/config/bootstrap/frontend.php",
+                    "to": "config/bootstrap/frontend.php"
+                },
+                { "from": "layers/inertia-react/public", "to": "public" },
+                { "from": "layers/inertia-react/resources", "to": "resources" },
+                { "from": "layers/inertia-react/stubs/package.json", "to": "package.json" },
+                { "from": "layers/inertia-react/stubs/vite.config.js", "to": "vite.config.js" }
+            ],
+            "extends": ["yii2-framework/starter"],
+            "modes": {
+                ".gitignore": "append",
+                "package.json": "append"
+            },
+            "composer": {
+                "require": {
+                    "php-forge/foxy": "^0.4",
+                    "php-forge/vite": "^0.5",
+                    "yii2-extensions/inertia": "^0.6"
+                },
+                "config": {
+                    "allow-plugins": {
+                        "php-forge/foxy": true
+                    },
+                    "foxy": {
+                        "manager": "npm"
+                    }
+                },
+                "scripts": {
+                    "post-update-cmd": ["npm run build --if-present"]
+                }
+            }
+        },
+        "inertia-vue": {
+            "summary": "Inertia 3 pages in Vue 3 with Tailwind CSS 4 and Flowbite, built with Vite 8.",
+            "requires-tools": ["npm"],
+            "copy": [
+                { "from": "layers/inertia/config", "to": "config" },
+                { "from": "layers/inertia/public", "to": "public" },
+                { "from": "layers/inertia/resources", "to": "resources" },
+                { "from": "layers/inertia/src", "to": "src" },
+                { "from": "layers/inertia/stubs/gitignore", "to": ".gitignore" },
+                {
+                    "from": "layers/inertia-vue/config/bootstrap/frontend.php",
+                    "to": "config/bootstrap/frontend.php"
+                },
+                { "from": "layers/inertia-vue/public", "to": "public" },
+                { "from": "layers/inertia-vue/resources", "to": "resources" },
+                { "from": "layers/inertia-vue/stubs/package.json", "to": "package.json" },
+                { "from": "layers/inertia-vue/stubs/vite.config.js", "to": "vite.config.js" }
+            ],
+            "extends": ["yii2-framework/starter"],
+            "modes": {
+                ".gitignore": "append",
+                "package.json": "append"
+            },
+            "composer": {
+                "require": {
+                    "php-forge/foxy": "^0.4",
+                    "php-forge/vite": "^0.5",
+                    "yii2-extensions/inertia": "^0.6"
+                },
+                "config": {
+                    "allow-plugins": {
+                        "php-forge/foxy": true
+                    },
+                    "foxy": {
+                        "manager": "npm"
+                    }
+                },
+                "scripts": {
+                    "post-update-cmd": ["npm run build --if-present"]
+                }
+            }
         }
     }
 }

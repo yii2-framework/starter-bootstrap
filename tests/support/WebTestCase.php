@@ -29,12 +29,14 @@ use function session_name;
 use function session_status;
 use function session_write_close;
 use function sort;
+use function str_replace;
+use function strtoupper;
 
 /**
  * Runs the web application inside the test process.
  *
- * Each {@see request()} builds a new application from `tests/support/config.php`, dispatches one request through
- * {@see Application::run()} and returns the prepared {@see TestResponse}. Exceptions are rendered by the application
+ * Each {@see request()} builds a new application from {@see config()}, by default `tests/support/config.php`, dispatches
+ * one request through {@see Application::run()} and returns the prepared {@see TestResponse}. Exceptions are rendered by the application
  * error handler, as a web server would show them.
  *
  * Every test class starts with an empty `runtime/tests` directory and a SQLite database migrated with the migrations of
@@ -79,7 +81,7 @@ abstract class WebTestCase extends TestCase
         FileHelper::createDirectory("{$runtime}/assets");
         FileHelper::createDirectory("{$runtime}/sessions");
 
-        self::createApplication();
+        static::createApplication();
 
         foreach (self::migrations() as $class) {
             $migration = new $class(['compact' => true]);
@@ -102,13 +104,43 @@ abstract class WebTestCase extends TestCase
     }
 
     /**
+     * Returns the configuration of the application each request builds: by default `tests/support/config.php`, the
+     * starter with the `bootstrap` layer.
+     *
+     * @return array<string, mixed>
+     */
+    protected static function config(): array
+    {
+        $config = require __DIR__ . '/config.php';
+
+        if (!is_array($config)) {
+            throw new RuntimeException(
+                'tests/support/config.php must return an array.',
+            );
+        }
+
+        /** @var array<string, mixed> $config */
+        return $config;
+    }
+
+    /**
+     * Builds the application of the next request and keeps it, so its database connection is closed before another one
+     * replaces it.
+     */
+    protected static function createApplication(): Application
+    {
+        return self::$application = new Application(static::config());
+    }
+
+    /**
      * Dispatches one request to a new application instance and returns its response.
      *
      * @param string $method HTTP method, for example `GET`.
      * @param string $uri Request URI with an optional query string, for example `/quote?quantity=7`.
      * @param array<string, mixed> $post Body parameters of a form submission.
+     * @param array<string, string> $headers Request headers by name, for example `['X-Inertia' => 'true']`.
      */
-    protected function request(string $method, string $uri, array $post = []): TestResponse
+    protected function request(string $method, string $uri, array $post = [], array $headers = []): TestResponse
     {
         $this->closeSession();
 
@@ -130,12 +162,13 @@ abstract class WebTestCase extends TestCase
 
         $_SERVER = [
             ...$this->server,
+            ...self::headerVariables($headers),
             'HTTP_HOST' => 'localhost',
             'QUERY_STRING' => $query,
             'REMOTE_ADDR' => '127.0.0.1',
             'REQUEST_METHOD' => $method,
             'REQUEST_URI' => $uri,
-            'SCRIPT_FILENAME' => dirname(__DIR__, 2) . '/layers/bootstrap/public/index.php',
+            'SCRIPT_FILENAME' => static::scriptFile(),
             'SCRIPT_NAME' => '/index.php',
             'SERVER_NAME' => 'localhost',
             'SERVER_PORT' => '80',
@@ -144,7 +177,7 @@ abstract class WebTestCase extends TestCase
         // each request gets a new application; release the connection of the previous one first.
         self::closeDatabase();
 
-        $app = self::createApplication();
+        $app = static::createApplication();
 
         try {
             $app->run();
@@ -163,6 +196,14 @@ abstract class WebTestCase extends TestCase
         }
 
         return $response;
+    }
+
+    /**
+     * Returns the entry script of the application; its directory is the web root, `@webroot`.
+     */
+    protected static function scriptFile(): string
+    {
+        return dirname(__DIR__, 2) . '/layers/bootstrap/public/index.php';
     }
 
     protected function setUp(): void
@@ -219,17 +260,22 @@ abstract class WebTestCase extends TestCase
         }
     }
 
-    private static function createApplication(): Application
+    /**
+     * Returns request headers as the `$_SERVER` variables PHP sets for them.
+     *
+     * @param array<string, string> $headers Request headers by name.
+     *
+     * @return array<string, string>
+     */
+    private static function headerVariables(array $headers): array
     {
-        $config = require __DIR__ . '/config.php';
+        $variables = [];
 
-        if (!is_array($config)) {
-            throw new RuntimeException(
-                'tests/support/config.php must return an array.',
-            );
+        foreach ($headers as $name => $value) {
+            $variables['HTTP_' . strtoupper(str_replace('-', '_', $name))] = $value;
         }
 
-        return self::$application = new Application($config);
+        return $variables;
     }
 
     /**

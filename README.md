@@ -27,7 +27,7 @@
 
 <p align="center">
     <strong>Frontend layers for applications built from <code>yii2-framework/starter</code></strong><br>
-    <em>Pick one layer: today Bootstrap 6 views, styles and scripts, wired without a line of configuration</em>
+    <em>Pick one layer: Bootstrap 6 views, or Inertia pages in React or Vue, wired without a line of configuration</em>
 </p>
 
 ## How it works
@@ -35,9 +35,11 @@
 This package is a [`php-forge/scaffold`][scaffold] provider for the frontend of an application built from
 [`yii2-framework/starter`][starter]. It ships its files only through named layers, and a project takes one of them:
 
-| Layer       | What it ships                          | Needs |
-| ----------- | -------------------------------------- | ----- |
-| `bootstrap` | Bootstrap 6 views, styles and scripts. | `npm` |
+| Layer           | What it ships                                                                     | Needs |
+| --------------- | --------------------------------------------------------------------------------- | ----- |
+| `bootstrap`     | Bootstrap 6 views, styles and scripts.                                            | `npm` |
+| `inertia-react` | Inertia 3 pages in React 19 with Tailwind CSS 4 and shadcn/ui, built with Vite 8. | `npm` |
+| `inertia-vue`   | Inertia 3 pages in Vue 3 with Tailwind CSS 4 and Flowbite, built with Vite 8.     | `npm` |
 
 `scaffold.json` declares everything a layer brings, so nothing about it is written anywhere else. The `bootstrap` layer:
 
@@ -54,9 +56,22 @@ This package is a [`php-forge/scaffold`][scaffold] provider for the frontend of 
 - requires `yii2-extensions/bootstrap6`, `yiisoft/yii2-jquery` and [`php-forge/foxy`][foxy], and allows the Foxy plugin,
   which installs Bootstrap 6 and the three self-hosted fonts in `node_modules/`.
 
+The `inertia-react` and `inertia-vue` layers share one renderer and one glue class, and differ only in the client:
+
+- they extend the starter too, and keep its actions, forms, migrations and configuration;
+- they bind `InertiaViewRenderer`, which renders every view of the starter as a page component of the client, and add
+  the root view, the client sources under `resources/js`, `vite.config.js`, the npm packages in `package.json`, and the
+  Inertia and Vite panels of the debugger;
+- they register the glue class in `config/bootstrap/frontend.php`: it sets up the `inertia` and `vite` components, the
+  shared props and the asset version, and loads the client from the Vite development server while `npm run dev` runs,
+  from the build otherwise;
+- they require [`yii2-extensions/inertia`][inertia], [`php-forge/vite`][vite] and Foxy, and add
+  `npm run build --if-present` to `post-update-cmd`, so `composer update` builds the client.
+
 ## Quick start
 
-Start from an application created with `yii2-framework/starter` and `php-forge/scaffold` `^0.5`, then add the layer:
+Start from an application created with `yii2-framework/starter` and `php-forge/scaffold` `^0.5`, then add a layer,
+`bootstrap`, `inertia-react` or `inertia-vue`:
 
 ```bash
 composer require yii2-framework/starter-frontend:^0.1@dev
@@ -68,11 +83,14 @@ composer update
 `add` writes the requirements and the plugin permission of the layer into `composer.json`; `composer update` installs
 them, and Foxy then installs the npm packages. Foxy needs `npm` on the path. The
 [installation guide](https://github.com/yii2-framework/starter-frontend/blob/main/docs/installation.md) has the details
-and how to take the layer out again.
+and how to take the layer out again; the
+[Inertia guide](https://github.com/yii2-framework/starter-frontend/blob/main/docs/inertia.md) covers the build, the
+development server and what the two Inertia layers configure.
 
 ## Documentation
 
 - 📚 [Installation Guide](https://github.com/yii2-framework/starter-frontend/blob/main/docs/installation.md)
+- ⚡ [Inertia Guide](https://github.com/yii2-framework/starter-frontend/blob/main/docs/inertia.md)
 - 🧪 [Testing Guide](https://github.com/yii2-framework/starter-frontend/blob/main/docs/testing.md)
 
 ## AI assistance
@@ -124,5 +142,7 @@ The hosted documentation covers Yii 22.0. If it does not match the installed rev
 [![License](https://img.shields.io/badge/License-BSD--3--Clause-brightgreen.svg?style=for-the-badge&logo=opensourceinitiative&logoColor=white&labelColor=555555)](LICENSE)
 
 [foxy]: https://github.com/php-forge/foxy
+[inertia]: https://github.com/yii2-extensions/inertia
 [scaffold]: https://github.com/php-forge/scaffold
 [starter]: https://github.com/yii2-framework/starter
+[vite]: https://github.com/php-forge/vite

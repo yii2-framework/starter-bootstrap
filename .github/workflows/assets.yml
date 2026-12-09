@@ -1,0 +1,58 @@
+---
+on:
+  pull_request: &ignore-paths
+    paths-ignore:
+      - ".gitattributes"
+      - ".gitignore"
+      - "CHANGELOG.md"
+      - "docs/**"
+      - "README.md"
+
+  push: *ignore-paths
+
+name: assets
+
+permissions:
+  contents: read
+
+jobs:
+  # each job names its own concurrency group: with the default one, shared by both, each run cancels the other.
+  # each Inertia layer is laid out as a project receives it, on top of the images of the starter that its pages load,
+  # and built with the npm packages of its own package.json; this repository has no package.json of its own.
+  inertia-react:
+    uses: yii2-framework/actions/.github/workflows/assets.yml@1a1132f393d2572abaf9cc1fe75c5c86fce8c211 # v2.0.8
+    with:
+      cache: ""
+      commands: |
+        mkdir -p runtime/assets/inertia-react/public
+        cp -R vendor/yii2-framework/starter/public/images runtime/assets/inertia-react/public/
+        cp -R layers/inertia/. runtime/assets/inertia-react/
+        cp -R layers/inertia-react/. runtime/assets/inertia-react/
+        cp layers/inertia-react/stubs/package.json layers/inertia-react/stubs/vite.config.js runtime/assets/inertia-react/
+        npm install --prefix runtime/assets/inertia-react --no-audit --no-fund
+        npm run build --prefix runtime/assets/inertia-react
+        test -f runtime/assets/inertia-react/public/build/.vite/manifest.json
+      concurrency-group: ${{ github.workflow }}-${{ github.ref }}-inertia-react
+      ignore-platform-reqs-php-version: "[8.6]"
+      install-command: ""
+      node-version: "22"
+      php-version: "8.4"
+
+  inertia-vue:
+    uses: yii2-framework/actions/.github/workflows/assets.yml@1a1132f393d2572abaf9cc1fe75c5c86fce8c211 # v2.0.8
+    with:
+      cache: ""
+      commands: |
+        mkdir -p runtime/assets/inertia-vue/public
+        cp -R vendor/yii2-framework/starter/public/images runtime/assets/inertia-vue/public/
+        cp -R layers/inertia/. runtime/assets/inertia-vue/
+        cp -R layers/inertia-vue/. runtime/assets/inertia-vue/
+        cp layers/inertia-vue/stubs/package.json layers/inertia-vue/stubs/vite.config.js runtime/assets/inertia-vue/
+        npm install --prefix runtime/assets/inertia-vue --no-audit --no-fund
+        npm run build --prefix runtime/assets/inertia-vue
+        test -f runtime/assets/inertia-vue/public/build/.vite/manifest.json
+      concurrency-group: ${{ github.workflow }}-${{ github.ref }}-inertia-vue
+      ignore-platform-reqs-php-version: "[8.6]"
+      install-command: ""
+      node-version: "22"
+      php-version: "8.4"

@@ -1,6 +1,15 @@
 {
     "symbol-whitelist": [
+        "PHPForge\\Vite\\Asset\\InlineModule",
+        "PHPForge\\Vite\\Configuration\\DevelopmentConfiguration",
+        "PHPForge\\Vite\\Configuration\\ProductionConfiguration",
+        "PHPForge\\Vite\\Development\\InlineModuleProviderInterface",
+        "PHPForge\\Vite\\Vite",
         "YII_ENV_TEST",
+        "yii\\debug\\IpAllowlist",
+        "yii\\debug\\Module",
+        "yii\\inertia\\Bootstrap",
+        "yii\\inertia\\Manager",
         "yii\\jquery\\Bootstrap",
         "yii\\jquery\\widgets\\ActiveFormClientScript",
         "yii2\\extensions\\bootstrap6\\ActiveForm",

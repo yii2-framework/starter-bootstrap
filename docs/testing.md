@@ -1,8 +1,8 @@
 # Testing
 
 This package is not an application, so its suite builds one: the classes, migrations, parameters and RBAC files of
-`yii2-framework/starter` installed in `vendor/`, with the files of the `bootstrap` layer and the glue class it
-registers.
+`yii2-framework/starter` installed in `vendor/`, with the files of a layer and the glue class it registers. The
+`bootstrap` layer and both Inertia layers are tested this way.
 
 ## Run the checks
 
@@ -14,7 +14,21 @@ composer check-dependencies
 composer mutation-static  # Infection with PHPStan
 ```
 
-The suite needs a starter whose `config/web.php` reads the `config/bootstrap/` extension point.
+The suite needs a starter whose `config/web.php` reads the `config/bootstrap/` extension point, and whose `ErrorAction`
+hands `AJAX` requests to the bound renderer.
+
+The `assets` workflow builds the client of each Inertia layer: it lays `layers/inertia` and the layer out in
+`runtime/assets/<layer>` as a project receives them, with the images of the starter, and runs `npm install` and
+`npm run build` there. The same commands run locally after `composer install`:
+
+```bash
+mkdir -p runtime/assets/inertia-react/public
+cp -R vendor/yii2-framework/starter/public/images runtime/assets/inertia-react/public/
+cp -R layers/inertia/. layers/inertia-react/. runtime/assets/inertia-react/
+cp layers/inertia-react/stubs/package.json layers/inertia-react/stubs/vite.config.js runtime/assets/inertia-react/
+npm install --prefix runtime/assets/inertia-react
+npm run build --prefix runtime/assets/inertia-react
+```
 
 ## How the suite works
 
@@ -32,16 +46,30 @@ The suite needs a starter whose `config/web.php` reads the `config/bootstrap/` e
 - `yii2-extensions/bootstrap6` and `yiisoft/yii2-jquery` are development requirements here: a project gets them from the
   `composer` section of the layer. `composer-require-checker.json` lists the five classes of those packages the glue
   class uses, for that reason.
+- `tests/support/InertiaTestCase.php` runs the starter with an Inertia layer: the base path is the layer, the
+  `bootstrap` list and the renderer binding come from its fragments, and the web root is `runtime/tests/webroot`, where
+  each test writes the build manifest, or `hot`, as Vite would. `yii2-extensions/inertia` and `php-forge/vite` are
+  development requirements for the same reason as above, and `composer-require-checker.json` lists the classes the glue
+  class uses from them and from `yii2-extensions/debug`.
+- `InertiaWorkerTest` serves several requests of two visitors with one `yii2-extensions/psr-bridge` application, as
+  FrankenPHP in worker mode and RoadRunner do, with CSRF validation on; `yii2-extensions/psr-bridge` and
+  `httpsoft/http-message` are development requirements for it.
 
 ## What is covered
 
-| Tests                                               | Cover                                                                                                                        |
-| --------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `BootstrapTest`                                     | The glue class: parameters, alias, client scripts and bundles, and that configured settings are kept.                        |
-| `FrontendFragmentTest`                              | `config/bootstrap/frontend.php` of the layer, alone and appended to the `bootstrap` list by the starter's `config/web.php`.  |
-| `SiteControllerTest`, `ContactFormTest`             | Home, about, contact and error views; the alerts for success and validation messages.                                        |
-| `UserLoginTest`, `AccountPagesTest`                 | Login, the users grid, the navigation for a guest and an administrator, signup, password reset and email verification views. |
-| `HealthActionTest`, `QuoteActionTest`, `ParamsTest` | The two demonstration actions and the parameter reader.                                                                      |
+| Tests                                                      | Cover                                                                                                                        |
+| ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `BootstrapTest`                                            | The glue class: parameters, alias, client scripts and bundles, and that configured settings are kept.                        |
+| `FrontendFragmentTest`                                     | `config/bootstrap/frontend.php` of the layer, alone and appended to the `bootstrap` list by the starter's `config/web.php`.  |
+| `SiteControllerTest`, `ContactFormTest`                    | Home, about, contact and error views; the alerts for success and validation messages.                                        |
+| `UserLoginTest`, `AccountPagesTest`                        | Login, the users grid, the navigation for a guest and an administrator, signup, password reset and email verification views. |
+| `HealthActionTest`, `QuoteActionTest`, `ParamsTest`        | The two demonstration actions and the parameter reader.                                                                      |
+| `InertiaBootstrapTest`, `ReactRefreshPreambleProviderTest` | The Inertia glue class: components, shared props, asset version, `public/hot` switch, and the React Refresh preamble.        |
+| `InertiaFragmentTest`                                      | The three configuration fragments of the Inertia layers, alone and through the starter's `config/web.php`.                   |
+| `InertiaReactPagesTest`, `InertiaVuePagesTest`             | Every view of the view contract as an Inertia page and as a full page, errors, forms, flash messages and the hot file.       |
+| `InertiaViewRendererTest`                                  | The view map against the views of the starter and the page components of both clients, and the rejected parameters.          |
+| `InertiaWorkerTest`                                        | Sequential requests in one worker: no shared prop, user, flash message or token reaches the next one; CSRF; asset version.   |
+| `ScaffoldManifestTest`                                     | The three layers as the engine expands them: shared files in both Inertia layers and none in `bootstrap`, contributions.     |
 
-Mutation testing covers `lib/`, the code that stays in `vendor/`. The classes under `layers/bootstrap/src/` are copied
-into the project and covered by the functional tests above, without a mutation gate.
+Mutation testing covers `lib/`, the code that stays in `vendor/`. The classes under `layers/bootstrap/src/` and
+`layers/inertia/src/` are copied into the project and covered by the functional tests above, without a mutation gate.

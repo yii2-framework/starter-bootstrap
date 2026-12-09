@@ -1,7 +1,13 @@
 # Installation guide
 
 This guide adds the `bootstrap` layer of `yii2-framework/starter-frontend` to an application created from
-[`yii2-framework/starter`][starter].
+[`yii2-framework/starter`][starter]. The package ships three layers, and a project takes one of them:
+
+| Layer           | What it ships                                                                     | Guide                  |
+| --------------- | --------------------------------------------------------------------------------- | ---------------------- |
+| `bootstrap`     | Bootstrap 6 views, styles and scripts.                                            | This guide.            |
+| `inertia-react` | Inertia 3 pages in React 19 with Tailwind CSS 4 and shadcn/ui, built with Vite 8. | [Inertia](inertia.md). |
+| `inertia-vue`   | Inertia 3 pages in Vue 3 with Tailwind CSS 4 and Flowbite, built with Vite 8.     | [Inertia](inertia.md). |
 
 ## Requirements
 
@@ -11,7 +17,8 @@ This guide adds the `bootstrap` layer of `yii2-framework/starter-frontend` to an
   `composer update php-forge/scaffold` first.
 - PHP `8.3` or later. On PHP 8.6 add `--ignore-platform-req=php` to the Composer commands until `ezyang/htmlpurifier`, a
   requirement of Yii 22.0, allows it.
-- `npm` on the path: [`php-forge/foxy`][foxy] uses it to install Bootstrap 6 and the fonts.
+- `npm` on the path: [`php-forge/foxy`][foxy] uses it to install Bootstrap 6 and the fonts. The Inertia layers also need
+  Node.js `^20.19.0` or `>=22.12.0`; see their [guide](inertia.md#requirements).
 
 ## 1. Require the package
 
@@ -20,7 +27,7 @@ composer require yii2-framework/starter-frontend:^0.1@dev
 ```
 
 The package requires only the starter and Yii. What a layer needs comes with the layer in the next step, so nothing
-Bootstrap-specific is installed yet.
+specific to one layer is installed yet.
 
 ## 2. Add the `bootstrap` layer
 

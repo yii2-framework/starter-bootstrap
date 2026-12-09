@@ -20,6 +20,7 @@
     <include>
       <directory suffix=".php">./lib</directory>
       <directory suffix=".php">./layers/bootstrap/src</directory>
+      <directory suffix=".php">./layers/inertia/src</directory>
     </include>
   </source>
 </phpunit>

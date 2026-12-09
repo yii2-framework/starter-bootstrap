@@ -39,6 +39,9 @@
         "yii2-extensions/skill": "^0.1",
         "yiisoft/yii2-jquery": "^1.0@dev"
     },
+    "conflict": {
+        "php-forge/scaffold": "<0.5.1"
+    },
     "autoload": {
         "psr-4": {
             "yii2\\framework\\starter\\frontend\\": "lib"
@@ -63,6 +66,7 @@
         "allow-plugins": {
             "infection/extension-installer": true,
             "llm/skills": true,
+            "php-forge/scaffold": true,
             "phpstan/extension-installer": true,
             "yiisoft/yii2-composer": true
         }

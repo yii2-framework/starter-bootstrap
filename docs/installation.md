@@ -5,8 +5,10 @@ This guide adds the `bootstrap` layer of `yii2-framework/starter-frontend` to an
 
 ## Requirements
 
-- An application built from `yii2-framework/starter`, with [`php-forge/scaffold`][scaffold] `^0.5`: layers and the
-  Composer requirements a layer contributes need that version.
+- An application built from `yii2-framework/starter`, with [`php-forge/scaffold`][scaffold] `0.5.1` or later: layers and
+  the Composer requirements a layer contributes need `0.5`, and the `bootstrap` layer is marked `recommended`, a key
+  that `0.5.1` introduced, so the package conflicts with older versions. On `0.5.0`, run
+  `composer update php-forge/scaffold` first.
 - PHP `8.3` or later. On PHP 8.6 add `--ignore-platform-req=php` to the Composer commands until `ezyang/htmlpurifier`, a
   requirement of Yii 22.0, allows it.
 - `npm` on the path: [`php-forge/foxy`][foxy] uses it to install Bootstrap 6 and the fonts.

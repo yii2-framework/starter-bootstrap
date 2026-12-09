@@ -2,6 +2,7 @@
     "layers": {
         "bootstrap": {
             "summary": "Bootstrap 6 views, styles and scripts.",
+            "recommended": true,
             "requires-tools": ["npm"],
             "copy": [
                 {

@@ -45,8 +45,11 @@ client into `public/build`, so the application renders right after it. `composer
 `post-install-cmd`, so a fresh clone, where `public/build` is ignored by Git, needs no extra step. The views of the
 starter under `resources/views/` stay in the project and are not read: every page comes from the client.
 
-Both scripts need `npm` on the machine that runs Composer. Where it has none, for example a deployment that receives a
-build made elsewhere, run `composer install --no-scripts`, or Composer stops when the script fails.
+Both scripts need `npm` on the machine that runs Composer, and the tools of the build (Vite, its plugins and Tailwind
+CSS) are ordinary `dependencies` in `package.json`, so `npm install` also brings them when `NODE_ENV` is `production`.
+Where the machine has no `npm`, for example a deployment that receives a build made elsewhere, run
+`FOXY__RUN_ASSET_MANAGER=false composer install --no-scripts`: `--no-scripts` skips the build, and the variable keeps
+Foxy, which runs as a Composer plugin whatever the scripts do, from looking for `npm`.
 
 ## Build and development server
 

@@ -3,18 +3,17 @@
 This guide adds the `bootstrap` layer of `yii2-framework/starter-frontend` to an application created from
 [`yii2-framework/starter`][starter]. The package ships three layers, and a project takes one of them:
 
-| Layer           | What it ships                                                                     | Guide                  |
-| --------------- | --------------------------------------------------------------------------------- | ---------------------- |
-| `bootstrap`     | Bootstrap 6 views, styles and scripts.                                            | This guide.            |
-| `inertia-react` | Inertia 3 pages in React 19 with Tailwind CSS 4 and shadcn/ui, built with Vite 8. | [Inertia](inertia.md). |
-| `inertia-vue`   | Inertia 3 pages in Vue 3 with Tailwind CSS 4 and Flowbite, built with Vite 8.     | [Inertia](inertia.md). |
+| Layer           | What it ships                                           | Guide                  |
+| --------------- | ------------------------------------------------------- | ---------------------- |
+| `bootstrap`     | Bootstrap 6 views, styles and scripts.                  | This guide.            |
+| `inertia-react` | Inertia pages in React with Tailwind CSS and shadcn/ui. | [Inertia](inertia.md). |
+| `inertia-vue`   | Inertia pages in Vue with Tailwind CSS and Flowbite.    | [Inertia](inertia.md). |
 
 ## Requirements
 
-- An application built from `yii2-framework/starter`, with [`php-forge/scaffold`][scaffold] `0.5.1` or later: layers and
-  the Composer requirements a layer contributes need `0.5`, and the `bootstrap` layer is marked `recommended`, a key
-  that `0.5.1` introduced, so the package conflicts with older versions. On `0.5.0`, run
-  `composer update php-forge/scaffold` first.
+- An application built from `yii2-framework/starter`, which requires [`php-forge/scaffold`][scaffold] `^0.6`: from that
+  version `remove` takes back what `add` wrote into `composer.json`. An application created with an older starter gets
+  it with `composer update yii2-framework/starter php-forge/scaffold`.
 - PHP `8.3` or later. On PHP 8.6 add `--ignore-platform-req=php` to the Composer commands until `ezyang/htmlpurifier`, a
   requirement of Yii 22.0, allows it.
 - `npm` on the path: [`php-forge/foxy`][foxy] uses it to install Bootstrap 6 and the fonts. The Inertia layers also need

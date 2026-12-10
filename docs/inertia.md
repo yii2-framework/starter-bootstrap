@@ -23,7 +23,8 @@ php yii migrate
 
 `add` writes into `composer.json` the requirements of the layer (`php-forge/foxy`, `php-forge/vite`,
 `yii2-extensions/inertia`), the Foxy permission, `config.foxy.manager` set to `npm`, and `npm run build --if-present` in
-`scripts.post-update-cmd`. A value the project already has keeps it. Then it writes the files:
+`scripts.post-install-cmd` and `scripts.post-update-cmd`. A value the project already has keeps it. Then it writes the
+files:
 
 | Destination                                        | Mode      | Note                                                                                       |
 | -------------------------------------------------- | --------- | ------------------------------------------------------------------------------------------ |
@@ -40,11 +41,15 @@ php yii migrate
 | `.gitignore`                                       | `append`  | Adds `foxy.lock`, `node_modules`, `/public/build` and `/public/hot`; your lines stay.      |
 
 `composer update` installs the packages; Foxy then runs `npm install`, and the `post-update-cmd` script builds the
-client into `public/build`, so the application renders right after it. The views of the starter under `resources/views/`
-stay in the project and are not read: every page comes from the client.
+client into `public/build`, so the application renders right after it. `composer install` builds it the same way through
+`post-install-cmd`, so a fresh clone, where `public/build` is ignored by Git, needs no extra step. The views of the
+starter under `resources/views/` stay in the project and are not read: every page comes from the client.
 
-`post-update-cmd` runs on `composer update` only. After `composer install` on a fresh clone, where `public/build` is
-ignored by Git, run `npm run build` once.
+Both scripts need `npm` on the machine that runs Composer, and the tools of the build (Vite, its plugins and Tailwind
+CSS) are ordinary `dependencies` in `package.json`, so `npm install` also brings them when `NODE_ENV` is `production`.
+Where the machine has no `npm`, for example a deployment that receives a build made elsewhere, run
+`FOXY__RUN_ASSET_MANAGER=false composer install --no-scripts`: `--no-scripts` skips the build, and the variable keeps
+Foxy, which runs as a Composer plugin whatever the scripts do, from looking for `npm`.
 
 ## Build and development server
 
@@ -128,16 +133,22 @@ vendor/bin/scaffold prune --force
 ```
 
 `remove` and `prune` take the files of the layer out as they do for the
-[`bootstrap` layer](installation.md#removing-the-layer), and `remove` names every value of `composer.json` the layer
-added. Then add another layer, or `composer remove` the package. Review by hand what stays:
+[`bootstrap` layer](installation.md#removing-the-layer). `remove` also takes back what `add` wrote into `composer.json`
+and the project left unchanged: the build script in `scripts.post-install-cmd` and `scripts.post-update-cmd`, the
+requirements `php-forge/foxy`, `php-forge/vite` and `yii2-extensions/inertia`, the Foxy permission and
+`config.foxy.manager`, unless another provider of the project contributes the same value. Its last line names the
+`composer update` to run so that Composer uninstalls the packages nothing else requires. Then add another layer, or
+`composer remove` the package.
 
-- `npm run build --if-present` in `scripts.post-update-cmd`. Take it out before the next `composer update` when the
-  project leaves the Inertia layers: `package.json` keeps its `build` script, `prune` deletes `vite.config.js`, and the
-  build then fails and stops Composer.
+Review by hand what stays:
+
+- a value of `composer.json` you changed after the `add`, which `remove` names; an entry of a script list you edited in
+  place stays without a notice;
 - the `build` and `dev` scripts, `"type": "module"` and the npm packages of the client in `package.json`, which Foxy
   also changes;
-- the requirements `php-forge/foxy`, `php-forge/vite` and `yii2-extensions/inertia`, the Foxy permission and
-  `config.foxy.manager`.
+- everything the layer wrote, when it was added with `php-forge/scaffold` `0.5`: that version kept no record, so
+  `remove` names each value and leaves it. Take `npm run build --if-present` out of the two script lists before the next
+  Composer run, or the build fails once `prune` has deleted `vite.config.js`.
 
 [contract]: https://github.com/yii2-framework/starter/blob/main/docs/frontend-overlays.md#view-contract
 [foxy]: https://github.com/php-forge/foxy

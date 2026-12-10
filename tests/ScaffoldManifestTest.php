@@ -110,6 +110,9 @@ final class ScaffoldManifestTest extends TestCase
                     }
                 },
                 "scripts": {
+                    "post-install-cmd": [
+                        "npm run build --if-present"
+                    ],
                     "post-update-cmd": [
                         "npm run build --if-present"
                     ]
@@ -117,7 +120,7 @@ final class ScaffoldManifestTest extends TestCase
             }
             JSON,
             json_encode($contributions, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR),
-            'The layer must require the Inertia and Vite packages, use npm through Foxy and build after an update.',
+            'The layer must require the Inertia and Vite packages, use npm through Foxy and build after an install and an update.',
         );
     }
 

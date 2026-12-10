@@ -35,11 +35,11 @@
 This package is a [`php-forge/scaffold`][scaffold] provider for the frontend of an application built from
 [`yii2-framework/starter`][starter]. It ships its files only through named layers, and a project takes one of them:
 
-| Layer           | What it ships                                                                     | Needs |
-| --------------- | --------------------------------------------------------------------------------- | ----- |
-| `bootstrap`     | Bootstrap 6 views, styles and scripts.                                            | `npm` |
-| `inertia-react` | Inertia 3 pages in React 19 with Tailwind CSS 4 and shadcn/ui, built with Vite 8. | `npm` |
-| `inertia-vue`   | Inertia 3 pages in Vue 3 with Tailwind CSS 4 and Flowbite, built with Vite 8.     | `npm` |
+| Layer           | What it ships                                           | Needs |
+| --------------- | ------------------------------------------------------- | ----- |
+| `bootstrap`     | Bootstrap 6 views, styles and scripts.                  | `npm` |
+| `inertia-react` | Inertia pages in React with Tailwind CSS and shadcn/ui. | `npm` |
+| `inertia-vue`   | Inertia pages in Vue with Tailwind CSS and Flowbite.    | `npm` |
 
 `scaffold.json` declares everything a layer brings, so nothing about it is written anywhere else. The `bootstrap` layer:
 
@@ -66,12 +66,13 @@ The `inertia-react` and `inertia-vue` layers share one renderer and one glue cla
   shared props and the asset version, and loads the client from the Vite development server while `npm run dev` runs,
   from the build otherwise;
 - they require [`yii2-extensions/inertia`][inertia], [`php-forge/vite`][vite] and Foxy, and add
-  `npm run build --if-present` to `post-update-cmd`, so `composer update` builds the client.
+  `npm run build --if-present` to `post-install-cmd` and `post-update-cmd`, so `composer install` and `composer update`
+  build the client.
 
 ## Quick start
 
-Start from an application created with `yii2-framework/starter` and `php-forge/scaffold` `^0.5`, then add a layer,
-`bootstrap`, `inertia-react` or `inertia-vue`:
+Start from an application created with `yii2-framework/starter`, which brings `php-forge/scaffold` `^0.6`, then add a
+layer, `bootstrap`, `inertia-react` or `inertia-vue`:
 
 ```bash
 composer require yii2-framework/starter-frontend:^0.1@dev
